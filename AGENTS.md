@@ -437,6 +437,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 6. ✅ Shared `RestaurantCard` and `RestaurantDetail` (full-screen `<dialog>`), owner preview at `/preview`.
 7. ✅ Experience A, Randomizer (`/randomizer`): cuisine + budget, random pick, "Show me another", "Let's go here", empty states. Logic in `src/features/randomizer/randomizer.ts`.
 8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "I'd choose this". Logic in `src/features/discovery/search.ts`.
+8b. ✅ Research improvements (2026-12-18): menu highlights and 👍/⚠️ review themes on the shared card and detail view; Randomizer "Surprise me"; intro screen per part with the "know what to eat?" question; "I can't find a suitable option" button (no rating afterwards); task without a fixed budget; new events and owner JSON download (covers most of step 9). Verified in headless Chrome at 393×852: AB choosing, BA giving up, events, page widths.
 
 **Next**
 9. Event tracking review: check every P0 event fires with consistent payloads; add an owner button to download events as JSON.
