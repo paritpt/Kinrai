@@ -413,13 +413,36 @@ When a new decision changes the product:
 
 ## 13. Current next steps
 
-At the time this file was prepared:
-1. The Next.js project has been created and the development server runs.
-2. The browser displays the default Next.js starter page.
-3. Agree the list of cuisine labels with the product owner, then propose tags in `src/data/cuisine-proposals.json` for the owner to verify.
-4. Inspect the actual scaffold, then add the TypeScript types and the static dataset behind the data module (`src/data/restaurants.ts`).
-5. Before implementing a full experience, confirm the first screen's purpose and user flow. Do not build both experiences in a large batch without checking the product owner's intended sequence.
-6. Build with local `track()` first. As the last step before testing, ask the owner to approve the remote event store (see Section 8).
+Progress plan (last updated 2026-12-18). Keep this list current after each step, so a new conversation can say "read AGENTS.md and continue with the next step". Show the owner a short plan before each step and wait for approval.
+
+**Done**
+1. ✅ Project set up (Next.js 16, Tailwind v4, `src/` folder).
+2. ✅ Project rules written (AGENTS.md, CLAUDE.md).
+3. ✅ Cuisine labels agreed; all 20 real restaurants have owner-verified cuisine.
+4. ✅ Data module: `src/types/restaurant.ts`, `src/data/restaurants.json` (20 real), `src/data/mock-restaurants.json` (40 made-up, "Mountain of Madness"), `src/data/restaurants.ts` (`getRestaurants()` with validation).
+5. ✅ Study flow: `/study?p=P03&order=AB` → welcome → part 1 → `/study/handoff` (1–5 confidence) → part 2 → `/study/done`. Owner home at `/`. Logic in `src/features/study/`. Local `track()` in `src/tracking/events.ts`.
+6. ✅ Shared `RestaurantCard` and `RestaurantDetail` (full-screen `<dialog>`), owner preview at `/preview`.
+7. ✅ Experience A, Randomizer (`/randomizer`): cuisine + budget, random pick, "Show me another", "Let's go here", empty states. Logic in `src/features/randomizer/randomizer.ts`.
+8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "I'd choose this". Logic in `src/features/discovery/search.ts`.
+
+**Next**
+9. Event tracking review: check every P0 event fires with consistent payloads; add an owner button to download events as JSON.
+10. Owner tries it on their own phone, then one practice participant; fix what's confusing.
+
+**Before real testing (each needs explicit owner approval at that time)**
+11. Remote event store (Section 8). Choose the service first (Supabase is the candidate).
+12. Deploy to Vercel so participants can open the link.
+13. Test prep: participant data notice, interview guide, link list (P01 AB, P02 BA, …), full test on a real phone on mobile data.
+
+**Testing and learning**
+14. Run about 8 sessions, half AB and half BA.
+15. Review behaviour and interviews with the owner; decide what Kinrai becomes next.
+
+**Open decisions to settle before step 13**
+- Made-up restaurants vs. real ones: the Randomizer picks at random (about 2 in 3 suggestions are made-up), while Discovery's rating sort puts real restaurants at the top. This imbalance could bias the A-vs-B comparison. Decide whether participants see made-up restaurants.
+- Whether the moderator sits with participants (affects screen wording).
+- What participants must be told about data (welcome screen text is a placeholder).
+- Which service stores events (step 11).
 
 The product owner uses Claude Code and may also use other agents (such as Codex). `CLAUDE.md` imports this file, so every agent starts from the same shared context. Keep project context here, not in agent-specific files.
 
