@@ -199,6 +199,7 @@ Rules:
 - Clearly distinguish supplied, verified, estimated, and unavailable information where relevant.
 - If a field is unknown, omit it or label it as unavailable rather than filling it with plausible-sounding content.
 - Use the same restaurant detail component in both experiences to keep comparisons consistent.
+- Both experiences show exactly the same restaurant information (name, cuisine, rating and review count, budget, area, hours) using the same card and the same detail view. The Randomizer's suggestion is shown as the same card as a Discovery result. Only the way the user reaches a restaurant differs. (Owner decision 2026-12-18)
 - Only show a "why it matches" explanation based on actual selected filters and available data.
 
 ## 8. Experiment and event tracking
