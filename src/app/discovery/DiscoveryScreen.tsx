@@ -12,7 +12,6 @@ import { getRestaurants } from "@/data/restaurants";
 import {
   discoveryMatchReasons,
   findRestaurants,
-  RATING_OPTIONS,
   type DiscoveryFilters,
 } from "@/features/discovery/search";
 import { BUDGET_OPTIONS } from "@/features/restaurants/budget";
@@ -26,7 +25,6 @@ const CUISINE_OPTIONS = [
   ...CUISINE_LABELS.map((c) => ({ value: c, label: c })),
 ];
 const BUDGET_CHIP_OPTIONS = BUDGET_OPTIONS.map((b) => ({ value: b.id, label: b.label }));
-const RATING_CHIP_OPTIONS = RATING_OPTIONS.map((r) => ({ value: r.id, label: r.label }));
 
 const primaryButton = "h-12 w-full rounded-full bg-foreground font-medium text-background";
 const secondaryButton = "h-12 w-full rounded-full border border-foreground font-medium";
@@ -39,7 +37,6 @@ export default function DiscoveryScreen() {
   const [query, setQuery] = useState("");
   const [cuisineId, setCuisineId] = useState("any");
   const [budgetId, setBudgetId] = useState("any");
-  const [ratingId, setRatingId] = useState("any");
   const [open, setOpen] = useState<Restaurant | null>(null); // restaurant in the detail view
   const [chosen, setChosen] = useState<Restaurant | null>(null); // demo view: after "I'd choose this"
 
@@ -49,9 +46,8 @@ export default function DiscoveryScreen() {
       query,
       cuisine: cuisineId as CuisineLabel | "any",
       budgetMax: BUDGET_OPTIONS.find((b) => b.id === budgetId)?.max ?? null,
-      minRating: RATING_OPTIONS.find((r) => r.id === ratingId)?.min ?? null,
     }),
-    [query, cuisineId, budgetId, ratingId],
+    [query, cuisineId, budgetId],
   );
   const results = useMemo(() => findRestaurants(getRestaurants(), filters), [filters]);
 
@@ -71,11 +67,10 @@ export default function DiscoveryScreen() {
         query: q,
         cuisine: cuisineId,
         budget: budgetId,
-        minRating: ratingId,
       });
     }, 800);
     return () => clearTimeout(timer);
-  }, [query, cuisineId, budgetId, ratingId, results.length]);
+  }, [query, cuisineId, budgetId, results.length]);
 
   // A filter chip was tapped.
   function changeFilter(filterType: string, value: string, set: (v: string) => void) {
@@ -83,13 +78,12 @@ export default function DiscoveryScreen() {
     track("filter_applied", { experience: "discovery", filterType, value });
   }
 
-  const anyFilterOn = query !== "" || cuisineId !== "any" || budgetId !== "any" || ratingId !== "any";
+  const anyFilterOn = query !== "" || cuisineId !== "any" || budgetId !== "any";
 
   function clearAll() {
     setQuery("");
     setCuisineId("any");
     setBudgetId("any");
-    setRatingId("any");
     track("filter_applied", { experience: "discovery", filterType: "clear_all", value: null });
   }
 
@@ -162,13 +156,6 @@ export default function DiscoveryScreen() {
         value={budgetId}
         onChange={(v) => changeFilter("budget", v, setBudgetId)}
         scroll
-      />
-      <FilterChips
-        legend="Minimum rating"
-        name="rating"
-        options={RATING_CHIP_OPTIONS}
-        value={ratingId}
-        onChange={(v) => changeFilter("minRating", v, setRatingId)}
       />
 
       <div className="flex items-baseline justify-between">

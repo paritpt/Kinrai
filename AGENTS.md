@@ -93,7 +93,7 @@ The product owner supplied 20 restaurants: four per area. Preserve the supplied 
 To give every cuisine 6 options, the owner approved 40 made-up restaurants with funny names. Rules:
 - They live only in `src/data/mock-restaurants.json`, never in `restaurants.json`. The 20 real restaurants stay untouched.
 - Each has `"isMock": true` and area `"Mountain of Madness"` (a made-up area). Real restaurants never use that area. The data module enforces both rules.
-- The UI always shows a "Made up" label on them and says they aren't real places.
+- No "Made up" label is shown in the UI (owner decision 2026-12-18): the area "Mountain of Madness" already signals they aren't real places.
 - Open question before user testing: whether participants see them, and whether the funny names would bias choices.
 
 #### Cuisine tags (confirmed process)
@@ -174,7 +174,7 @@ Do not introduce opaque ranking or personalization in the MVP. Make the selectio
 - Search restaurants using available text fields such as restaurant name, cuisine, dish, or keywords.
 - Filter by cuisine.
 - Filter by budget.
-- Filter by minimum rating.
+- ~~Filter by minimum rating.~~ Removed (owner decision 2026-12-18): every restaurant in the list is meant to be worth checking, so rating is shown and used for sorting but is not a filter.
 - Display matching restaurant results.
 - Open a restaurant detail view.
 - Clear filters.
@@ -392,7 +392,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 - Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
-- Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). Rating filter: Any / 4.0+ / 4.5+.
+- Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). No rating filter: Discovery filters are cuisine and budget only, the same choices as the Randomizer.
 
 **Hypothesis**
 - Users either need a quick recommendation that removes the burden of choosing, or a better way to search and evaluate. Both may coexist for different situations.

@@ -2,8 +2,10 @@
 // Think of it as one SQL query:
 //   SELECT * FROM restaurants
 //   WHERE <every search word appears in name/cuisine/area>
-//     AND <cuisine matches> AND budget_min <= X AND rating >= Y
+//     AND <cuisine matches> AND budget_min <= X
 //   ORDER BY rating DESC, review_count DESC
+// Rating is shown and used for sorting, but is not a filter (owner decision:
+// every restaurant in the list is meant to be worth checking).
 
 import { fitsBudget } from "@/features/restaurants/budget";
 import type { CuisineLabel, Restaurant } from "@/types/restaurant";
@@ -12,14 +14,7 @@ export type DiscoveryFilters = {
   query: string;
   cuisine: CuisineLabel | "any";
   budgetMax: number | null; // null = any
-  minRating: number | null; // null = any
 };
-
-export const RATING_OPTIONS = [
-  { id: "any", label: "Any", min: null },
-  { id: "4.0", label: "4.0+", min: 4.0 },
-  { id: "4.5", label: "4.5+", min: 4.5 },
-] as const;
 
 // Make text easy to compare: lower case, no accents ("Sō" -> "so"),
 // and no spaces or punctuation ("Khao-Sō-i" -> "khaosoi").
@@ -46,8 +41,7 @@ export function findRestaurants(all: Restaurant[], f: DiscoveryFilters): Restaur
       (r) =>
         matchesSearch(r, f.query) &&
         (f.cuisine === "any" || r.cuisine.includes(f.cuisine)) &&
-        fitsBudget(r, f.budgetMax) &&
-        (f.minRating === null || r.rating >= f.minRating),
+        fitsBudget(r, f.budgetMax),
     )
     .sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
 }
@@ -63,9 +57,6 @@ export function discoveryMatchReasons(r: Restaurant, f: DiscoveryFilters): strin
   }
   if (f.budgetMax !== null && fitsBudget(r, f.budgetMax)) {
     reasons.push(`Meals start within your budget (up to ฿${f.budgetMax.toLocaleString("en-US")})`);
-  }
-  if (f.minRating !== null && r.rating >= f.minRating) {
-    reasons.push(`Rated ${r.rating.toFixed(1)}, meets your ${f.minRating.toFixed(1)}+ minimum`);
   }
   return reasons;
 }

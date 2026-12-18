@@ -29,7 +29,10 @@ export default function FilterChips({ legend, name, options, value, onChange, sc
         {options.map((o) => (
           <label
             key={o.value}
-            className={`cursor-pointer rounded-full border px-4 py-2 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-foreground ${
+            // "relative" keeps the hidden radio input inside the chip. Without it,
+            // inputs in a sideways-scrolling row stick out past the screen edge
+            // and make the whole page too wide on phones.
+            className={`relative cursor-pointer rounded-full border px-4 py-2 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-foreground ${
               value === o.value
                 ? "border-foreground bg-foreground text-background"
                 : "border-zinc-300 dark:border-zinc-700"

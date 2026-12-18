@@ -27,7 +27,7 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
           {SCORES.map((n) => (
             <label
               key={n}
-              className={`flex h-12 flex-1 cursor-pointer items-center justify-center rounded-full border text-lg font-medium ${
+              className={`relative flex h-12 flex-1 cursor-pointer items-center justify-center rounded-full border text-lg font-medium ${
                 score === n
                   ? "border-foreground bg-foreground text-background"
                   : "border-zinc-300 dark:border-zinc-700"

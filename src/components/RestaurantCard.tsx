@@ -3,7 +3,6 @@
 // Used by client screens only (it receives an onOpen function).
 
 import { Star } from "@/components/icons";
-import MockBadge from "@/components/MockBadge";
 import {
   formatBudget,
   formatCuisine,
@@ -25,10 +24,7 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
       onClick={() => onOpen(r)}
       className="flex w-full flex-col gap-1 rounded-2xl border border-zinc-300 p-4 text-left active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
     >
-      <span className="text-lg font-semibold leading-snug">
-        {r.name}
-        {r.isMock && <MockBadge />}
-      </span>
+      <span className="text-lg font-semibold leading-snug">{r.name}</span>
       <span className="text-sm text-zinc-600 dark:text-zinc-400">
         {formatCuisine(r)} · {r.area}
       </span>
