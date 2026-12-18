@@ -25,7 +25,8 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
       </p>
       <p className="mt-1">
         It&apos;s lunchtime and you haven&apos;t decided where to eat. Your budget is
-        about ฿200. Use this screen to find a place you would go to.
+        about ฿200, and you can get to any of the areas shown. Use this screen to find a
+        place you would go to.
       </p>
       {/* TEMPORARY: until the experiences are built, this button ends the part
           so the whole test flow can be tried. Later, choosing a restaurant

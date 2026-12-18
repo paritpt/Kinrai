@@ -141,7 +141,7 @@ The supplied data has no cuisine field, but cuisine filtering is a P0 feature in
 ### P0 requirements
 - Let users choose a cuisine or select any cuisine.
 - Let users choose a budget.
-- Let users choose one of the five supported areas.
+- ~~Let users choose one of the five supported areas.~~ Removed for the prototype (owner decision 2026-12-18): area is not a user choice, so the test isolates the decision problem rather than location. Area is still shown as information on each restaurant.
 - Generate one eligible restaurant based on the selected constraints.
 - Let users view restaurant details.
 - Provide a shuffle action to get another eligible suggestion.
@@ -381,9 +381,11 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Participant link (2026-12-18): `/study?p=P03&order=AB` sets participant ID and experience order. The plain home page `/` is the owner/demo view.
 - Discovery gets an "I'd choose this" action (2026-12-18).
 - Decision confidence is asked after each experience on a 1–5 scale (2026-12-18).
+- No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 
 **Hypothesis**
 - Users either need a quick recommendation that removes the burden of choosing, or a better way to search and evaluate. Both may coexist for different situations.
+- Owner's framing (2026-12-18): A tests whether a randomizer fixes "I don't know what to eat". B tests whether one place to compare options replaces the ritual of checking and comparing Google Maps reviews.
 
 **Unknown or undecided**
 - Which backend service will hold test events (Supabase is the current candidate) and its current free-tier limits, such as pausing after inactivity.
