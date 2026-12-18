@@ -89,6 +89,13 @@ The product owner supplied 20 restaurants: four per area. Preserve the supplied 
 
 **Important data integrity rule:** These values are user-provided and have not necessarily been independently verified. Do not silently replace, normalize, or "correct" them using guessed information. Unknown values (such as precise address, coordinates, cuisine tags, menu items, distance, and images) must remain unknown until verified or supplied.
 
+#### Made-up restaurants (owner decision 2026-12-18)
+To give every cuisine 6 options, the owner approved 40 made-up restaurants with funny names. Rules:
+- They live only in `src/data/mock-restaurants.json`, never in `restaurants.json`. The 20 real restaurants stay untouched.
+- Each has `"isMock": true` and area `"Mountain of Madness"` (a made-up area). Real restaurants never use that area. The data module enforces both rules.
+- The UI always shows a "Made up" label on them and says they aren't real places.
+- Open question before user testing: whether participants see them, and whether the funny names would bias choices.
+
 #### Cuisine tags (confirmed process)
 The supplied data has no cuisine field, but cuisine filtering is a P0 feature in both experiences. Handle it like this:
 1. The agent may propose cuisine tags, but only in a separate file (`src/data/cuisine-proposals.json`). Each entry is marked `"status": "proposed"` and says what the proposal is based on (for example "restaurant name and general knowledge, not checked"). Never write proposals into `restaurants.json`, and never guess silently.

@@ -9,6 +9,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Close, Star } from "@/components/icons";
+import MockBadge from "@/components/MockBadge";
 import {
   formatBudget,
   formatCuisine,
@@ -97,11 +98,18 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           )}
 
           {/* Be honest about where the data comes from and what is missing. */}
-          <p className="text-xs text-zinc-600 dark:text-zinc-400">
-            Rating, reviews, budget and hours come from a list prepared for this test and
-            may not be up to date. Address, menu and photos aren&apos;t available in this
-            prototype.
-          </p>
+          {restaurant.isMock ? (
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              <MockBadge /> This is a made-up restaurant for the prototype. It isn&apos;t a
+              real place.
+            </p>
+          ) : (
+            <p className="text-xs text-zinc-600 dark:text-zinc-400">
+              Rating, reviews, budget and hours come from a list prepared for this test and
+              may not be up to date. Address, menu and photos aren&apos;t available in this
+              prototype.
+            </p>
+          )}
 
           {actions && <div className="mt-auto flex flex-col gap-3">{actions}</div>}
         </div>

@@ -29,7 +29,7 @@ export default function OwnerHome() {
       </nav>
 
       <Link href="/preview" className="text-center text-sm underline">
-        Preview all 20 restaurants (card and detail view)
+        Preview all restaurants (card and detail view)
       </Link>
 
       <section className="rounded-2xl border border-zinc-300 p-4 text-sm dark:border-zinc-700">

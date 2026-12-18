@@ -2,14 +2,21 @@
 // Think of this like a SQL table definition: every restaurant must have
 // these columns, with these kinds of values.
 
-// The five supported areas. A restaurant's area must be one of these exactly.
-export const AREAS = [
+// The five real Bangkok areas.
+export const REAL_AREAS = [
   "Siam–Chidlom",
   "Ari",
   "Asok–Phrom Phong",
   "Silom–Sathorn",
   "Old Town",
 ] as const;
+
+// A made-up area that holds ALL made-up restaurants (owner decision), so
+// nobody mistakes them for real places.
+export const MOCK_AREA = "Mountain of Madness";
+
+// Every allowed area. A restaurant's area must be one of these exactly.
+export const AREAS = [...REAL_AREAS, MOCK_AREA] as const;
 
 // The cuisine labels agreed with the product owner on 2026-12-18.
 export const CUISINE_LABELS = [
@@ -40,6 +47,7 @@ export type Restaurant = {
   hours: string; // opening hours text exactly as supplied, e.g. "9:00–3:00"
   cuisine: CuisineLabel[]; // only owner-verified labels go here
   cuisineStatus: "verified";
+  isMock?: boolean; // true = made-up restaurant for the prototype, not a real place
   // Unknown details (address, coordinates, menu, images) are deliberately
   // not included until they are supplied or verified.
 };
