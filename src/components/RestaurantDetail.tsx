@@ -17,6 +17,25 @@ import {
 } from "@/features/restaurants/format";
 import type { Restaurant } from "@/types/restaurant";
 
+// A titled bullet list, used for menu highlights and review themes.
+function DetailList({ title, items, emptyText }: { title: string; items: string[]; emptyText?: string }) {
+  if (items.length === 0 && !emptyText) return null;
+  return (
+    <section>
+      <h3 className="font-medium">{title}</h3>
+      {items.length > 0 ? (
+        <ul className="mt-1 list-disc pl-5">
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{emptyText}</p>
+      )}
+    </section>
+  );
+}
+
 type Props = {
   restaurant: Restaurant | null; // null = panel closed
   onClose: () => void;
@@ -96,13 +115,30 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
             </section>
           )}
 
+          {/* Menu and review themes. Same layout for every restaurant. */}
+          {restaurant.details.source === "not-found" ? (
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              Menu highlights and review summary aren&apos;t available for this restaurant.
+            </p>
+          ) : (
+            <>
+              <DetailList title="Menu highlights" items={restaurant.details.menuHighlights} />
+              <DetailList title="👍 People like" items={restaurant.details.goodThemes} />
+              <DetailList
+                title="⚠️ Watch out for"
+                items={restaurant.details.watchOuts}
+                emptyText="No common complaints found."
+              />
+            </>
+          )}
+
           {/* Be honest about where the data comes from and what is missing. */}
           {/* Made-up restaurants are not labelled (owner decision): their area,
               "Mountain of Madness", already makes that clear. */}
           <p className="text-xs text-zinc-600 dark:text-zinc-400">
             Rating, reviews, budget and hours come from a list prepared for this test and
-            may not be up to date. Address, menu and photos aren&apos;t available in this
-            prototype.
+            may not be up to date. Menu and review themes are short summaries and may not be
+            exact. Address and photos aren&apos;t available in this prototype.
           </p>
 
           {actions && <div className="mt-auto flex flex-col gap-3">{actions}</div>}
