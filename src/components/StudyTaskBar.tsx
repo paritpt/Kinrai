@@ -28,15 +28,15 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
         about ฿200, and you can get to any of the areas shown. Use this screen to find a
         place you would go to.
       </p>
-      {/* TEMPORARY: until the experiences are built, this button ends the part
-          so the whole test flow can be tried. Later, choosing a restaurant
-          will end the part instead. */}
+      {/* Choosing a restaurant normally ends the part. This link lets a
+          participant end it without choosing, recorded as "abandoned", so we
+          can measure completion vs. giving up. */}
       <button
         type="button"
-        onClick={() => router.push(finishPart(session, "finished_placeholder"))}
-        className="mt-3 h-10 w-full rounded-full border border-foreground text-sm font-medium"
+        onClick={() => router.push(finishPart(session, "abandoned"))}
+        className="mt-2 text-sm text-zinc-600 underline dark:text-zinc-400"
       >
-        I&apos;ve finished this part
+        I wouldn&apos;t choose any of these
       </button>
     </section>
   );

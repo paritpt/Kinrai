@@ -383,6 +383,8 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Discovery gets an "I'd choose this" action (2026-12-18).
 - Decision confidence is asked after each experience on a 1–5 scale (2026-12-18).
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
+- Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
+- Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
 
 **Hypothesis**
 - Users either need a quick recommendation that removes the burden of choosing, or a better way to search and evaluate. Both may coexist for different situations.

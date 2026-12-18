@@ -1,0 +1,232 @@
+"use client";
+
+// Experience A: Randomizer.
+// Stage "choose"   -> pick cuisine and budget, tap "Suggest a place"
+// Stage "suggest"  -> one restaurant (or a "no matches" / "seen them all" message)
+// Stage "accepted" -> demo view only: "Enjoy!" (in a test, accepting ends the part)
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import FilterChips from "@/components/FilterChips";
+import RestaurantCard from "@/components/RestaurantCard";
+import RestaurantDetail from "@/components/RestaurantDetail";
+import { getRestaurants } from "@/data/restaurants";
+import {
+  findCandidates,
+  matchReasons,
+  pickOne,
+  type RandomizerChoices,
+} from "@/features/randomizer/randomizer";
+import { BUDGET_OPTIONS } from "@/features/restaurants/budget";
+import { finishPart, isActivePart } from "@/features/study/session";
+import { useStudySession } from "@/features/study/useStudySession";
+import { track } from "@/tracking/events";
+import { CUISINE_LABELS, type CuisineLabel, type Restaurant } from "@/types/restaurant";
+
+const CUISINE_OPTIONS = [
+  { value: "any", label: "Any" },
+  ...CUISINE_LABELS.map((c) => ({ value: c, label: c })),
+];
+const BUDGET_CHIP_OPTIONS = BUDGET_OPTIONS.map((b) => ({ value: b.id, label: b.label }));
+
+function budgetMaxFor(id: string): number | null {
+  return BUDGET_OPTIONS.find((b) => b.id === id)?.max ?? null;
+}
+
+const primaryButton = "h-12 w-full rounded-full bg-foreground font-medium text-background";
+const secondaryButton = "h-12 w-full rounded-full border border-foreground font-medium";
+
+export default function RandomizerScreen() {
+  const router = useRouter();
+  const session = useStudySession();
+  const inTest = isActivePart(session, "randomizer");
+
+  // What the person picked on the "choose" screen.
+  const [cuisineId, setCuisineId] = useState("any");
+  const [budgetId, setBudgetId] = useState("any");
+
+  const [stage, setStage] = useState<"choose" | "suggest" | "accepted">("choose");
+  const [choices, setChoices] = useState<RandomizerChoices | null>(null);
+  const [current, setCurrent] = useState<Restaurant | null>(null); // the suggestion on screen
+  const [pool, setPool] = useState<Restaurant[]>([]); // matches not yet shown
+  const [totalMatches, setTotalMatches] = useState(0);
+  const [rejections, setRejections] = useState(0);
+  const [detailOpen, setDetailOpen] = useState(false);
+
+  // Show a new suggestion from the pool (or none if the pool is empty).
+  function showNext(fromPool: Restaurant[]) {
+    const result = pickOne(fromPool);
+    setCurrent(result?.pick ?? null);
+    setPool(result?.rest ?? []);
+    if (result) {
+      track("suggestion_generated", {
+        experience: "randomizer",
+        restaurantId: result.pick.id,
+        remainingInPool: result.rest.length,
+      });
+    }
+  }
+
+  // "Suggest a place" (and "Start over" with the same choices).
+  function suggest() {
+    const picked: RandomizerChoices = {
+      cuisine: cuisineId as CuisineLabel | "any",
+      budgetMax: budgetMaxFor(budgetId),
+    };
+    const candidates = findCandidates(getRestaurants(), picked);
+    track("preferences_selected", {
+      experience: "randomizer",
+      cuisine: picked.cuisine,
+      budget: budgetId,
+      matchCount: candidates.length,
+    });
+    setChoices(picked);
+    setTotalMatches(candidates.length);
+    setRejections(0);
+    setStage("suggest");
+    showNext(candidates);
+  }
+
+  // "Show me another": drop the current one and pick again.
+  function shuffle() {
+    if (!current) return;
+    const count = rejections + 1;
+    track("suggestion_rejected", { experience: "randomizer", restaurantId: current.id });
+    track("shuffle_clicked", { experience: "randomizer", previousRejections: count });
+    setRejections(count);
+    setDetailOpen(false);
+    showNext(pool);
+  }
+
+  // "Let's go here".
+  function accept() {
+    if (!current) return;
+    track("restaurant_accepted", {
+      experience: "randomizer",
+      restaurantId: current.id,
+      rejectionsBeforeAccepting: rejections,
+    });
+    setDetailOpen(false);
+    if (inTest && session) {
+      router.push(finishPart(session, "accepted")); // ends this part of the test
+    } else {
+      setStage("accepted");
+    }
+  }
+
+  function openDetail() {
+    if (!current) return;
+    track("restaurant_opened", { experience: "randomizer", restaurantId: current.id });
+    setDetailOpen(true);
+  }
+
+  // ---------- Screens ----------
+
+  if (stage === "choose") {
+    return (
+      <div className="flex flex-col gap-6">
+        <p className="text-zinc-600 dark:text-zinc-400">
+          Tell us what you feel like, and we&apos;ll pick a place for you.
+        </p>
+        <FilterChips
+          legend="Cuisine"
+          name="cuisine"
+          options={CUISINE_OPTIONS}
+          value={cuisineId}
+          onChange={setCuisineId}
+        />
+        <FilterChips
+          legend="Budget per person"
+          name="budget"
+          options={BUDGET_CHIP_OPTIONS}
+          value={budgetId}
+          onChange={setBudgetId}
+        />
+        <button type="button" onClick={suggest} className={primaryButton}>
+          Suggest a place
+        </button>
+      </div>
+    );
+  }
+
+  if (stage === "accepted" && current) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h2 className="text-2xl font-semibold">Enjoy your meal at {current.name}!</h2>
+        <button type="button" onClick={() => setStage("choose")} className={secondaryButton}>
+          Start again
+        </button>
+      </div>
+    );
+  }
+
+  // stage === "suggest"
+  const changeChoices = (
+    <button type="button" onClick={() => setStage("choose")} className={secondaryButton}>
+      Change my choices
+    </button>
+  );
+
+  if (totalMatches === 0) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">No places match</h2>
+        <p className="text-zinc-600 dark:text-zinc-400">Try a different cuisine or budget.</p>
+        {changeChoices}
+      </div>
+    );
+  }
+
+  if (!current) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">
+          You&apos;ve seen all {totalMatches} {totalMatches === 1 ? "match" : "matches"}
+        </h2>
+        <p className="text-zinc-600 dark:text-zinc-400">
+          Start over to see them again, or change your choices.
+        </p>
+        <button type="button" onClick={suggest} className={primaryButton}>
+          Start over
+        </button>
+        {changeChoices}
+      </div>
+    );
+  }
+
+  const reasons = choices ? matchReasons(current, choices) : [];
+  const actionButtons = (
+    <>
+      <button type="button" onClick={accept} className={primaryButton}>
+        Let&apos;s go here
+      </button>
+      <button type="button" onClick={shuffle} className={secondaryButton}>
+        Show me another
+      </button>
+    </>
+  );
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h2 className="text-xl font-semibold">How about this?</h2>
+      <RestaurantCard restaurant={current} onOpen={openDetail} />
+      {reasons.length > 0 && (
+        <ul className="list-disc pl-5 text-sm text-zinc-600 dark:text-zinc-400">
+          {reasons.map((reason) => (
+            <li key={reason}>{reason}</li>
+          ))}
+        </ul>
+      )}
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">Tap the card for details.</p>
+      {actionButtons}
+      {changeChoices}
+
+      <RestaurantDetail
+        restaurant={detailOpen ? current : null}
+        onClose={() => setDetailOpen(false)}
+        matchReasons={reasons}
+        actions={actionButtons}
+      />
+    </div>
+  );
+}
