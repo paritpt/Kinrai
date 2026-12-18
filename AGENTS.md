@@ -263,7 +263,8 @@ Initial qualitative test concept:
 - Participants use their own phones (confirmed). The prototype must therefore be reachable by a link and work in typical phone browsers. Whether sessions are in person or remote/unmoderated is not yet decided.
 - Each session needs a participant ID and an experience order (A→B or B→A). Confirmed: the moderator sets both through a link such as `/study?p=P03&order=AB` (`p` is P01–P99; `order` is AB or BA).
 - Recruit people who regularly decide where to eat or order meals and sometimes have difficulty choosing.
-- Scenario example: lunchtime, undecided, around ฿200 budget, find a suitable nearby place.
+- Task (confirmed 2026-12-18, same for both experiences): "It's lunchtime and you haven't decided where to eat. Find a place you'd actually go to today. You can get to any of the areas shown." No fixed budget, so participants use their own real budget. Text lives in `src/features/study/task.ts`.
+- Before each part, participants answer "Right now, do you already know what you feel like eating?" (Yes / Kind of / No idea), so results can be read by situation (undecided vs. already knows) without changing the task.
 - Counterbalance the order: approximately half use A then B, and half B then A.
 - Ask about the participant's last real meal decision, what they did first, what sources they used, what made the decision difficult, and what criteria mattered.
 - Observe behavior during each prototype experience.
@@ -394,7 +395,8 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Cuisine labels (2026-12-18): Thai, Northern Thai, Isan (Northeastern Thai), Thai-Chinese, Japanese, Italian, Middle Eastern, Seafood, Hot pot / Shabu, Café / Breakfast. All 20 restaurants have owner-verified cuisine.
 - Participant link (2026-12-18): `/study?p=P03&order=AB` sets participant ID and experience order. The plain home page `/` is the owner/demo view.
 - Discovery gets an "I'd choose this" action (2026-12-18).
-- Decision confidence is asked after each experience on a 1–5 scale (2026-12-18).
+- Decision confidence is asked after each experience on a 1–5 scale (2026-12-18), but skipped when the participant tapped "I can't find a suitable option" (2026-12-18).
+- Research design (2026-12-18): one neutral task for both experiences (not a different scenario per experience), plus the "do you already know what you feel like eating?" question before each part and interview questions about which situation each experience fits.
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 - Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
@@ -426,7 +428,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 2. ✅ Project rules written (AGENTS.md, CLAUDE.md).
 3. ✅ Cuisine labels agreed; all 20 real restaurants have owner-verified cuisine.
 4. ✅ Data module: `src/types/restaurant.ts`, `src/data/restaurants.json` (20 real), `src/data/mock-restaurants.json` (40 made-up, "Mountain of Madness"), `src/data/restaurants.ts` (`getRestaurants()` with validation).
-5. ✅ Study flow: `/study?p=P03&order=AB` → welcome → part 1 → `/study/handoff` (1–5 confidence) → part 2 → `/study/done`. Owner home at `/`. Logic in `src/features/study/`. Local `track()` in `src/tracking/events.ts`.
+5. ✅ Study flow: `/study?p=P03&order=AB` → welcome → `/study/part` (intro + "know what to eat?") → experience → `/study/rate` (1–5, only if a restaurant was chosen) → `/study/part` for part 2 → experience → `/study/rate` → `/study/done`. Session state in `src/features/study/storage.ts` (`partStatus`: intro / in_progress / done). Owner home at `/`. Logic in `src/features/study/`. Local `track()` in `src/tracking/events.ts`.
 6. ✅ Shared `RestaurantCard` and `RestaurantDetail` (full-screen `<dialog>`), owner preview at `/preview`.
 7. ✅ Experience A, Randomizer (`/randomizer`): cuisine + budget, random pick, "Show me another", "Let's go here", empty states. Logic in `src/features/randomizer/randomizer.ts`.
 8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "I'd choose this". Logic in `src/features/discovery/search.ts`.

@@ -19,7 +19,9 @@ export type EventName =
   | "shuffle_clicked"
   | "restaurant_accepted"
   | "session_completed"
-  | "confidence_rated";
+  | "confidence_rated"
+  | "pre_question_answered" // "Do you already know what you feel like eating?"
+  | "no_suitable_option"; // participant tapped "I can't find a suitable option"
 
 export type TrackedEvent = {
   name: EventName;

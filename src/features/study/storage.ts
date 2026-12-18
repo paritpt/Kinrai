@@ -5,12 +5,20 @@
 export type ExperienceOrder = "AB" | "BA"; // AB = Randomizer first, BA = Discovery first
 export type Experience = "randomizer" | "discovery";
 
+// Where the participant is within the current part:
+//   "intro"       = reading the instructions screen, not started yet
+//   "in_progress" = using the experience (the timer is running)
+//   "done"        = finished the experience; may still owe the rating question
+export type PartStatus = "intro" | "in_progress" | "done";
+
 export type StudySession = {
   participantId: string; // e.g. "P03" (never a name)
   order: ExperienceOrder;
   sessionId: string; // random id for this visit, so repeat visits can be told apart
   part: 1 | 2; // which experience the participant is on
-  partStartedAt: number | null; // when the current part started (ms); null = part finished
+  partStatus: PartStatus;
+  partStartedAt: number | null; // when the current part started (ms)
+  lastOutcome: string | null; // how the last part ended, e.g. "accepted" or "no_suitable_option"
   finished: boolean; // true once both parts and questions are done
 };
 

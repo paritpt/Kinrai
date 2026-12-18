@@ -7,13 +7,23 @@
 import { useRouter } from "next/navigation";
 import { finishPart, isActivePart } from "@/features/study/session";
 import type { Experience } from "@/features/study/storage";
+import { TASK_TEXT } from "@/features/study/task";
 import { useStudySession } from "@/features/study/useStudySession";
+import { track } from "@/tracking/events";
 
 export default function StudyTaskBar({ experience }: { experience: Experience }) {
   const router = useRouter();
   const session = useStudySession();
 
   if (!session || !isActivePart(session, experience)) return null;
+
+  // Ending the part without choosing. Recorded as its own event, and the
+  // participant skips the confidence question.
+  function cantFind() {
+    if (!session) return;
+    track("no_suitable_option", { experience, part: session.part });
+    router.push(finishPart(session, "no_suitable_option"));
+  }
 
   return (
     <section
@@ -23,20 +33,13 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
       <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
         Part {session.part} of 2
       </p>
-      <p className="mt-1">
-        It&apos;s lunchtime and you haven&apos;t decided where to eat. Your budget is
-        about ฿200, and you can get to any of the areas shown. Use this screen to find a
-        place you would go to.
-      </p>
-      {/* Choosing a restaurant normally ends the part. This link lets a
-          participant end it without choosing, recorded as "abandoned", so we
-          can measure completion vs. giving up. */}
+      <p className="mt-1">{TASK_TEXT}</p>
       <button
         type="button"
-        onClick={() => router.push(finishPart(session, "abandoned"))}
-        className="mt-2 text-sm text-zinc-600 underline dark:text-zinc-400"
+        onClick={cantFind}
+        className="mt-3 h-10 w-full rounded-full border border-zinc-400 text-sm font-medium dark:border-zinc-600"
       >
-        I wouldn&apos;t choose any of these
+        I can&apos;t find a suitable option
       </button>
     </section>
   );
