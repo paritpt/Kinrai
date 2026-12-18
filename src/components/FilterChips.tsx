@@ -11,13 +11,21 @@ type Props = {
   options: Option[];
   value: string;
   onChange: (value: string) => void;
+  // true = chips sit in one row you can swipe sideways (saves space on phones)
+  scroll?: boolean;
 };
 
-export default function FilterChips({ legend, name, options, value, onChange }: Props) {
+export default function FilterChips({ legend, name, options, value, onChange, scroll }: Props) {
   return (
-    <fieldset>
+    <fieldset className="min-w-0">
       <legend className="mb-2 font-medium">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div
+        className={
+          scroll
+            ? "-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [&>label]:shrink-0 [&>label]:whitespace-nowrap"
+            : "flex flex-wrap gap-2"
+        }
+      >
         {options.map((o) => (
           <label
             key={o.value}

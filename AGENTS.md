@@ -392,6 +392,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 - Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
+- Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). Rating filter: Any / 4.0+ / 4.5+.
 
 **Hypothesis**
 - Users either need a quick recommendation that removes the burden of choosing, or a better way to search and evaluate. Both may coexist for different situations.
