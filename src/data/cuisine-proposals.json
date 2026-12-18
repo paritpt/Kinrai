@@ -13,29 +13,205 @@
     "Café / Breakfast"
   ],
   "proposals": [
-    { "name": "Chim Chim Bangkok", "area": "Siam–Chidlom", "proposedCuisine": [], "status": "proposed", "confidence": "none", "basis": "I don't know this restaurant well enough to guess. Please check and tell me." },
-    { "name": "Inter Restaurants", "area": "Siam–Chidlom", "proposedCuisine": ["Thai"], "status": "proposed", "confidence": "medium", "basis": "General knowledge (long-running Thai restaurant in Siam Square), not checked." },
-    { "name": "KORATA", "area": "Siam–Chidlom", "proposedCuisine": ["Isan (Northeastern Thai)"], "status": "proposed", "confidence": "low", "basis": "Guess from the name (Korat is a northeastern province), not checked." },
-    { "name": "Pasta Ama Siam Center", "area": "Siam–Chidlom", "proposedCuisine": ["Italian"], "status": "proposed", "confidence": "medium", "basis": "Restaurant name ('Pasta'), not checked." },
-
-    { "name": "Kopihub Prime Ari", "area": "Ari", "proposedCuisine": ["Café / Breakfast"], "status": "proposed", "confidence": "low", "basis": "Restaurant name ('Kopi' = coffee, kopitiam style), not checked. Could also be Thai-Chinese." },
-    { "name": "Ongtong Khao Soi Ari", "area": "Ari", "proposedCuisine": ["Northern Thai"], "status": "proposed", "confidence": "high", "basis": "Restaurant name (khao soi is a northern Thai dish), not checked." },
-    { "name": "Fishmonger Ari", "area": "Ari", "proposedCuisine": ["Seafood"], "status": "proposed", "confidence": "medium", "basis": "Restaurant name, not checked." },
-    { "name": "Shabu Moto Ari", "area": "Ari", "proposedCuisine": ["Hot pot / Shabu"], "status": "proposed", "confidence": "high", "basis": "Restaurant name ('Shabu'), not checked." },
-
-    { "name": "Savoey @ Terminal 21 Asok", "area": "Asok–Phrom Phong", "proposedCuisine": ["Thai"], "status": "proposed", "confidence": "medium", "basis": "General knowledge (Thai restaurant chain, known for seafood dishes), not checked." },
-    { "name": "Breakfast Story Phrom Phong", "area": "Asok–Phrom Phong", "proposedCuisine": ["Café / Breakfast"], "status": "proposed", "confidence": "high", "basis": "Restaurant name, not checked." },
-    { "name": "Kobe Tonteki Phrom Phong", "area": "Asok–Phrom Phong", "proposedCuisine": ["Japanese"], "status": "proposed", "confidence": "high", "basis": "Restaurant name (tonteki is a Japanese pork dish), not checked." },
-    { "name": "Elbasha Asok Branch", "area": "Asok–Phrom Phong", "proposedCuisine": ["Middle Eastern"], "status": "proposed", "confidence": "medium", "basis": "General knowledge and name, not checked." },
-
-    { "name": "Baan Somtum Sathorn", "area": "Silom–Sathorn", "proposedCuisine": ["Isan (Northeastern Thai)"], "status": "proposed", "confidence": "high", "basis": "Restaurant name (somtum is an Isan dish), not checked." },
-    { "name": "Khao-Sō-i Soi Convent Silom", "area": "Silom–Sathorn", "proposedCuisine": ["Northern Thai"], "status": "proposed", "confidence": "high", "basis": "Restaurant name (khao soi), not checked." },
-    { "name": "Charoen Saeng Silom", "area": "Silom–Sathorn", "proposedCuisine": ["Thai-Chinese"], "status": "proposed", "confidence": "medium", "basis": "General knowledge (known for braised pork leg rice), not checked." },
-    { "name": "Teppen Sathorn", "area": "Silom–Sathorn", "proposedCuisine": ["Japanese"], "status": "proposed", "confidence": "medium", "basis": "General knowledge (Japanese izakaya), not checked." },
-
-    { "name": "The Island Bangkok", "area": "Old Town", "proposedCuisine": [], "status": "proposed", "confidence": "none", "basis": "I don't know this restaurant well enough to guess. Please check and tell me." },
-    { "name": "On Lok Yun", "area": "Old Town", "proposedCuisine": ["Café / Breakfast"], "status": "proposed", "confidence": "medium", "basis": "General knowledge (old-style breakfast café), not checked. Could also be Thai-Chinese." },
-    { "name": "Absorn Thai Bistro (Krua Apsorn 1977)", "area": "Old Town", "proposedCuisine": ["Thai"], "status": "proposed", "confidence": "medium", "basis": "Restaurant name and general knowledge, not checked." },
-    { "name": "Rongros", "area": "Old Town", "proposedCuisine": ["Thai"], "status": "proposed", "confidence": "medium", "basis": "General knowledge, not checked." }
+    {
+      "name": "Chim Chim Bangkok",
+      "area": "Siam–Chidlom",
+      "proposedCuisine": [
+        "Italian"
+      ],
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Confirmed by product owner on 2026-12-18."
+    },
+    {
+      "name": "Inter Restaurants",
+      "area": "Siam–Chidlom",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge (long-running Thai restaurant in Siam Square), not checked."
+    },
+    {
+      "name": "KORATA",
+      "area": "Siam–Chidlom",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Confirmed by product owner on 2026-12-18."
+    },
+    {
+      "name": "Pasta Ama Siam Center",
+      "area": "Siam–Chidlom",
+      "proposedCuisine": [
+        "Italian"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "Restaurant name ('Pasta'), not checked."
+    },
+    {
+      "name": "Kopihub Prime Ari",
+      "area": "Ari",
+      "proposedCuisine": [
+        "Café / Breakfast"
+      ],
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Confirmed by product owner on 2026-12-18."
+    },
+    {
+      "name": "Ongtong Khao Soi Ari",
+      "area": "Ari",
+      "proposedCuisine": [
+        "Northern Thai"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name (khao soi is a northern Thai dish), not checked."
+    },
+    {
+      "name": "Fishmonger Ari",
+      "area": "Ari",
+      "proposedCuisine": [
+        "Seafood"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "Restaurant name, not checked."
+    },
+    {
+      "name": "Shabu Moto Ari",
+      "area": "Ari",
+      "proposedCuisine": [
+        "Hot pot / Shabu"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name ('Shabu'), not checked."
+    },
+    {
+      "name": "Savoey @ Terminal 21 Asok",
+      "area": "Asok–Phrom Phong",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge (Thai restaurant chain, known for seafood dishes), not checked."
+    },
+    {
+      "name": "Breakfast Story Phrom Phong",
+      "area": "Asok–Phrom Phong",
+      "proposedCuisine": [
+        "Café / Breakfast"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name, not checked."
+    },
+    {
+      "name": "Kobe Tonteki Phrom Phong",
+      "area": "Asok–Phrom Phong",
+      "proposedCuisine": [
+        "Japanese"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name (tonteki is a Japanese pork dish), not checked."
+    },
+    {
+      "name": "Elbasha Asok Branch",
+      "area": "Asok–Phrom Phong",
+      "proposedCuisine": [
+        "Middle Eastern"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge and name, not checked."
+    },
+    {
+      "name": "Baan Somtum Sathorn",
+      "area": "Silom–Sathorn",
+      "proposedCuisine": [
+        "Isan (Northeastern Thai)"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name (somtum is an Isan dish), not checked."
+    },
+    {
+      "name": "Khao-Sō-i Soi Convent Silom",
+      "area": "Silom–Sathorn",
+      "proposedCuisine": [
+        "Northern Thai"
+      ],
+      "status": "proposed",
+      "confidence": "high",
+      "basis": "Restaurant name (khao soi), not checked."
+    },
+    {
+      "name": "Charoen Saeng Silom",
+      "area": "Silom–Sathorn",
+      "proposedCuisine": [
+        "Thai-Chinese"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge (known for braised pork leg rice), not checked."
+    },
+    {
+      "name": "Teppen Sathorn",
+      "area": "Silom–Sathorn",
+      "proposedCuisine": [
+        "Japanese"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge (Japanese izakaya), not checked."
+    },
+    {
+      "name": "The Island Bangkok",
+      "area": "Old Town",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Confirmed by product owner on 2026-12-18."
+    },
+    {
+      "name": "On Lok Yun",
+      "area": "Old Town",
+      "proposedCuisine": [
+        "Café / Breakfast"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge (old-style breakfast café), not checked. Could also be Thai-Chinese."
+    },
+    {
+      "name": "Absorn Thai Bistro (Krua Apsorn 1977)",
+      "area": "Old Town",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "Restaurant name and general knowledge, not checked."
+    },
+    {
+      "name": "Rongros",
+      "area": "Old Town",
+      "proposedCuisine": [
+        "Thai"
+      ],
+      "status": "proposed",
+      "confidence": "medium",
+      "basis": "General knowledge, not checked."
+    }
   ]
 }
