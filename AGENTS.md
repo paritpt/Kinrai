@@ -171,6 +171,7 @@ Do not introduce opaque ranking or personalization in the MVP. Make the selectio
 - Display matching restaurant results.
 - Open a restaurant detail view.
 - Clear filters.
+- An "I'd choose this" action on a restaurant, so the participant can end the task and time to decision can be measured. (Confirmed 2026-12-18)
 
 Search and filters must work against the local dataset; do not build decorative controls that do nothing.
 
@@ -216,13 +217,14 @@ Potential events:
 - `shuffle_clicked` — number of previous rejections
 - `restaurant_accepted` — restaurant ID
 - `session_completed` — duration and outcome
+- `confidence_rated` — experience and score (1–5), asked after each experience
 
 Potential measures:
 - Time to decision
 - Number of shuffles
 - Search effort
 - Evaluation effort
-- Decision confidence (1–7)
+- Decision confidence (1–5, asked after each experience; confirmed 2026-12-18)
 - Completion or abandonment
 
 Keep event names and payloads consistent. Avoid collecting personal information that is not necessary. Provide a simple way to export prototype event data as JSON if implemented.
@@ -245,7 +247,7 @@ The plan is to build both experiences first with local tracking, then add remote
 Initial qualitative test concept:
 - Approximately eight participants, as an exploratory sample rather than a statistically representative study.
 - Participants use their own phones (confirmed). The prototype must therefore be reachable by a link and work in typical phone browsers. Whether sessions are in person or remote/unmoderated is not yet decided.
-- Each session needs a participant ID and an experience order (A→B or B→A). Proposal: the moderator sets both through a simple link parameter, to be confirmed.
+- Each session needs a participant ID and an experience order (A→B or B→A). Confirmed: the moderator sets both through a link such as `/study?p=P03&order=AB` (`p` is P01–P99; `order` is AB or BA).
 - Recruit people who regularly decide where to eat or order meals and sometimes have difficulty choosing.
 - Scenario example: lunchtime, undecided, around ฿200 budget, find a suitable nearby place.
 - Counterbalance the order: approximately half use A then B, and half B then A.
@@ -375,6 +377,10 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Cuisine tags: the agent proposes, the owner verifies, and only verified tags are used.
 - Participants test on their own phones.
 - Event collection plan: build both experiences first with `track()` logging locally. Add a minimal remote event store as the last step before user testing (see Section 8). This is a deliberate, limited scope change: a database for event logging only, not for restaurant data. The owner gives explicit approval again at that step before any backend work starts.
+- Cuisine labels (2026-12-18): Thai, Northern Thai, Isan (Northeastern Thai), Thai-Chinese, Japanese, Italian, Middle Eastern, Seafood, Hot pot / Shabu, Café / Breakfast. All 20 restaurants have owner-verified cuisine.
+- Participant link (2026-12-18): `/study?p=P03&order=AB` sets participant ID and experience order. The plain home page `/` is the owner/demo view.
+- Discovery gets an "I'd choose this" action (2026-12-18).
+- Decision confidence is asked after each experience on a 1–5 scale (2026-12-18).
 
 **Hypothesis**
 - Users either need a quick recommendation that removes the burden of choosing, or a better way to search and evaluate. Both may coexist for different situations.
@@ -382,8 +388,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 **Unknown or undecided**
 - Which backend service will hold test events (Supabase is the current candidate) and its current free-tier limits, such as pausing after inactivity.
 - What data-protection requirements apply to collecting participant event data, and what participants must be told about it.
-- Whether sessions are moderated in person, moderated remotely, or unmoderated.
-- The list of cuisine labels.
+- Whether sessions are moderated in person, moderated remotely, or unmoderated. Screen wording must work for either until decided.
 - Whether the supplied ratings, review counts, and hours are current.
 - Google's terms and costs for storing Places data.
 
