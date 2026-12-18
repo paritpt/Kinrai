@@ -75,7 +75,13 @@ export default function DiscoveryScreen() {
   // A filter chip was tapped.
   function changeFilter(filterType: string, value: string, set: (v: string) => void) {
     set(value);
-    track("filter_applied", { experience: "discovery", filterType, value });
+    // "any" means the filter was switched off.
+    track("filter_applied", {
+      experience: "discovery",
+      filterType,
+      value,
+      action: value === "any" ? "removed" : "applied",
+    });
   }
 
   const anyFilterOn = query !== "" || cuisineId !== "any" || budgetId !== "any";
@@ -84,7 +90,7 @@ export default function DiscoveryScreen() {
     setQuery("");
     setCuisineId("any");
     setBudgetId("any");
-    track("filter_applied", { experience: "discovery", filterType: "clear_all", value: null });
+    track("filter_applied", { experience: "discovery", filterType: "clear_all", value: null, action: "removed" });
   }
 
   function openDetail(r: Restaurant) {

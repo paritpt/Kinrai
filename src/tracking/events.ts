@@ -5,43 +5,52 @@
 
 import { readStudySession } from "@/features/study/storage";
 
-// The allowed event names (from AGENTS.md section 8). Using a fixed list means
+// The allowed event names (AGENTS.md section 8). Using a fixed list means
 // a typo like "sesion_started" is caught before the app runs.
 export type EventName =
-  | "session_started"
-  | "preferences_selected"
-  | "search_submitted"
-  | "filter_applied"
-  | "results_viewed"
-  | "restaurant_opened"
-  | "suggestion_generated"
-  | "suggestion_rejected"
-  | "shuffle_clicked"
-  | "restaurant_accepted"
-  | "session_completed"
-  | "confidence_rated"
+  | "session_started" // a part (experience) started
+  | "preferences_selected" // Randomizer: choices made (or "Surprise me")
+  | "search_submitted" // Discovery: search text, once typing pauses
+  | "filter_applied" // Discovery: a filter chip tapped (payload.action = applied / removed)
+  | "results_viewed" // Discovery: what the list showed once things settled
+  | "restaurant_opened" // a card was tapped and the detail view opened
+  | "suggestion_generated" // Randomizer: a suggestion was shown
+  | "suggestion_rejected" // Randomizer: "Show me another" on a suggestion
+  | "shuffle_clicked" // Randomizer: "Show me another" tapped
+  | "restaurant_accepted" // "Let's go here" / "I'd choose this"
+  | "session_completed" // a part ended (payload.outcome, durationMs)
+  | "confidence_rated" // 1–5 answer (null = skipped)
   | "pre_question_answered" // "Do you already know what you feel like eating?"
-  | "no_suitable_option"; // participant tapped "I can't find a suitable option"
+  | "no_suitable_option" // participant tapped "I can't find a suitable option"
+  | "experience_left" // the page was hidden mid-part (switched app, locked phone, closed tab)
+  | "experience_returned"; // the page became visible again after experience_left
 
 export type TrackedEvent = {
   name: EventName;
   payload: Record<string, unknown>;
   participantId: string | null; // null when the owner is using the demo view
   sessionId: string | null;
+  experience: string | null; // "randomizer" / "discovery", added automatically
+  part: number | null; // 1 or 2 during a test, otherwise null
   clientTimestamp: string; // when it happened, by the phone's clock (ISO format)
 };
 
 const EVENTS_KEY = "kinrai.events";
+export const EVENTS_CHANGED_EVENT = "kinrai-events-changed";
 
 export function track(name: EventName, payload: Record<string, unknown> = {}): void {
   if (typeof window === "undefined") return; // only record in the browser
 
   const session = readStudySession();
+  const inTest = session && !session.finished;
   const event: TrackedEvent = {
     name,
     payload,
     participantId: session?.participantId ?? null,
     sessionId: session?.sessionId ?? null,
+    // Prefer what the screen said; otherwise nothing (we don't guess).
+    experience: typeof payload.experience === "string" ? payload.experience : null,
+    part: inTest ? session.part : null,
     clientTimestamp: new Date().toISOString(),
   };
 
@@ -53,12 +62,13 @@ export function track(name: EventName, payload: Record<string, unknown> = {}): v
     const saved = getTrackedEvents();
     saved.push(event);
     window.localStorage.setItem(EVENTS_KEY, JSON.stringify(saved));
+    window.dispatchEvent(new Event(EVENTS_CHANGED_EVENT));
   } catch {
     // Nothing else to do for now; the remote store will add a fallback later.
   }
 }
 
-// Everything recorded on this phone so far (used later for the export button).
+// Everything recorded on this phone so far.
 export function getTrackedEvents(): TrackedEvent[] {
   try {
     const raw = window.localStorage.getItem(EVENTS_KEY);
@@ -66,4 +76,15 @@ export function getTrackedEvents(): TrackedEvent[] {
   } catch {
     return [];
   }
+}
+
+// The raw saved text (used to show a live count on the owner page).
+export function getTrackedEventsRaw(): string | null {
+  return window.localStorage.getItem(EVENTS_KEY);
+}
+
+// Delete everything recorded on this phone (owner page, after confirming).
+export function clearTrackedEvents(): void {
+  window.localStorage.removeItem(EVENTS_KEY);
+  window.dispatchEvent(new Event(EVENTS_CHANGED_EVENT));
 }

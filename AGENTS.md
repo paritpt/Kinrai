@@ -231,7 +231,12 @@ Potential events:
 - `shuffle_clicked` — number of previous rejections
 - `restaurant_accepted` — restaurant ID
 - `session_completed` — duration and outcome
-- `confidence_rated` — experience and score (1–5), asked after each experience
+- `confidence_rated` — experience and score (1–5), asked after each experience where a restaurant was chosen
+- `pre_question_answered` — answer to "do you already know what you feel like eating?" (yes / kind_of / no), before each part
+- `no_suitable_option` — participant tapped "I can't find a suitable option" (the part then ends with outcome `no_suitable_option`)
+- `experience_left` / `experience_returned` — the page was hidden / shown again mid-part (switched app, locked phone, closed tab), with ms into the part
+
+Implemented (2026-12-18) in `src/tracking/events.ts`. Every event carries `participantId`, `sessionId`, `experience`, `part` and `clientTimestamp` at the top level, plus a payload. `filter_applied` has `action: applied | removed`. `preferences_selected` has `mode: chosen | surprise`. `session_completed` has `outcome: accepted | no_suitable_option` and `durationMs`. The owner page (`/`) shows the event count on this device, with Download JSON and Clear buttons.
 
 Potential measures:
 - Time to decision

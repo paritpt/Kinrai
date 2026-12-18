@@ -4,6 +4,7 @@
 // It only appears when a participant is doing THIS experience as their
 // current part. In the owner demo view it shows nothing.
 
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { finishPart, isActivePart } from "@/features/study/session";
 import type { Experience } from "@/features/study/storage";
@@ -14,8 +15,28 @@ import { track } from "@/tracking/events";
 export default function StudyTaskBar({ experience }: { experience: Experience }) {
   const router = useRouter();
   const session = useStudySession();
+  const active = !!session && isActivePart(session, experience);
+  const part = session?.part ?? null;
+  const startedAt = session?.partStartedAt ?? null;
 
-  if (!session || !isActivePart(session, experience)) return null;
+  // Detect leaving mid-part: switching app, locking the phone, closing the tab.
+  // We record when the page is hidden and when it comes back, so abandonment
+  // can be told apart from a quick check of another app.
+  useEffect(() => {
+    if (!active) return;
+    function onVisibilityChange() {
+      const msIntoPart = startedAt ? Date.now() - startedAt : null;
+      if (document.visibilityState === "hidden") {
+        track("experience_left", { experience, part, msIntoPart });
+      } else {
+        track("experience_returned", { experience, part, msIntoPart });
+      }
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [active, experience, part, startedAt]);
+
+  if (!session || !active) return null;
 
   // Ending the part without choosing. Recorded as its own event, and the
   // participant skips the confidence question.

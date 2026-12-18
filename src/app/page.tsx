@@ -2,6 +2,7 @@
 // Participants don't come here: they get a /study link instead.
 
 import Link from "next/link";
+import EventsExport from "@/components/EventsExport";
 
 export default function OwnerHome() {
   return (
@@ -31,6 +32,8 @@ export default function OwnerHome() {
       <Link href="/preview" className="text-center text-sm underline">
         Preview all restaurants (card and detail view)
       </Link>
+
+      <EventsExport />
 
       <section className="rounded-2xl border border-zinc-300 p-4 text-sm dark:border-zinc-700">
         <h2 className="font-medium">Test links</h2>
