@@ -47,6 +47,7 @@ export default function RandomizerScreen() {
 
   const [stage, setStage] = useState<"choose" | "suggest" | "accepted">("choose");
   const [choices, setChoices] = useState<RandomizerChoices | null>(null);
+  const [lastMode, setLastMode] = useState<"chosen" | "surprise">("chosen"); // for "Start over"
   const [current, setCurrent] = useState<Restaurant | null>(null); // the suggestion on screen
   const [pool, setPool] = useState<Restaurant[]>([]); // matches not yet shown
   const [totalMatches, setTotalMatches] = useState(0);
@@ -68,19 +69,26 @@ export default function RandomizerScreen() {
   }
 
   // "Suggest a place" (and "Start over" with the same choices).
-  function suggest() {
-    const picked: RandomizerChoices = {
-      cuisine: cuisineId as CuisineLabel | "any",
-      budgetMax: budgetMaxFor(budgetId),
-    };
+  // mode "surprise" = the one-tap "Surprise me" button: any cuisine, any budget.
+  function suggest(mode: "chosen" | "surprise" = "chosen") {
+    if (mode === "surprise") {
+      setCuisineId("any");
+      setBudgetId("any");
+    }
+    const picked: RandomizerChoices =
+      mode === "surprise"
+        ? { cuisine: "any", budgetMax: null }
+        : { cuisine: cuisineId as CuisineLabel | "any", budgetMax: budgetMaxFor(budgetId) };
     const candidates = findCandidates(getRestaurants(), picked);
     track("preferences_selected", {
       experience: "randomizer",
+      mode,
       cuisine: picked.cuisine,
-      budget: budgetId,
+      budget: mode === "surprise" ? "any" : budgetId,
       matchCount: candidates.length,
     });
     setChoices(picked);
+    setLastMode(mode);
     setTotalMatches(candidates.length);
     setRejections(0);
     setStage("suggest");
@@ -126,8 +134,13 @@ export default function RandomizerScreen() {
     return (
       <div className="flex flex-col gap-6">
         <p className="text-zinc-600 dark:text-zinc-400">
-          Tell us what you feel like, and we&apos;ll pick a place for you.
+          Tell us what you feel like, and we&apos;ll pick a place for you. Or let us
+          surprise you.
         </p>
+        <button type="button" onClick={() => suggest("surprise")} className={secondaryButton}>
+          🎲 Surprise me
+        </button>
+        <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">or choose</p>
         <FilterChips
           legend="Cuisine"
           name="cuisine"
@@ -142,7 +155,7 @@ export default function RandomizerScreen() {
           value={budgetId}
           onChange={setBudgetId}
         />
-        <button type="button" onClick={suggest} className={primaryButton}>
+        <button type="button" onClick={() => suggest("chosen")} className={primaryButton}>
           Suggest a place
         </button>
       </div>
@@ -186,7 +199,7 @@ export default function RandomizerScreen() {
         <p className="text-zinc-600 dark:text-zinc-400">
           Start over to see them again, or change your choices.
         </p>
-        <button type="button" onClick={suggest} className={primaryButton}>
+        <button type="button" onClick={() => suggest(lastMode)} className={primaryButton}>
           Start over
         </button>
         {changeChoices}
