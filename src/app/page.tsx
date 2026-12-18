@@ -28,6 +28,10 @@ export default function OwnerHome() {
         </Link>
       </nav>
 
+      <Link href="/preview" className="text-center text-sm underline">
+        Preview all 20 restaurants (card and detail view)
+      </Link>
+
       <section className="rounded-2xl border border-zinc-300 p-4 text-sm dark:border-zinc-700">
         <h2 className="font-medium">Test links</h2>
         <p className="mt-1 text-zinc-600 dark:text-zinc-400">
