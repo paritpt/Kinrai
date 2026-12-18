@@ -3,7 +3,7 @@
 //
 // 1. Filter the restaurants by the chosen cuisine and budget.
 // 2. Pick one at random.
-// 3. "Show me another" removes it from the pool and picks again.
+// 3. "Nah, next one" removes it from the pool and picks again.
 // 4. When the pool is empty, say so.
 
 import { fitsBudget } from "@/features/restaurants/budget";

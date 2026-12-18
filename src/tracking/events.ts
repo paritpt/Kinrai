@@ -15,13 +15,13 @@ export type EventName =
   | "results_viewed" // Discovery: what the list showed once things settled
   | "restaurant_opened" // a card was tapped and the detail view opened
   | "suggestion_generated" // Randomizer: a suggestion was shown
-  | "suggestion_rejected" // Randomizer: "Show me another" on a suggestion
-  | "shuffle_clicked" // Randomizer: "Show me another" tapped
+  | "suggestion_rejected" // Randomizer: "Nah, next one" on a suggestion
+  | "shuffle_clicked" // Randomizer: "Nah, next one" tapped
   | "restaurant_accepted" // "Let's go here" (both experiences)
   | "session_completed" // a part ended (payload.outcome, durationMs)
   | "confidence_rated" // 1–5 answer (null = skipped)
   | "pre_question_answered" // "Do you already know what you feel like eating?"
-  | "no_suitable_option" // participant tapped "I can't find a suitable option"
+  | "no_suitable_option" // participant tapped "Nothing works for me, I give up"
   | "experience_left" // the page was hidden mid-part (switched app, locked phone, closed tab)
   | "experience_returned"; // the page became visible again after experience_left
 

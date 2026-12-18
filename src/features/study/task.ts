@@ -4,7 +4,7 @@
 import type { Experience } from "./storage";
 
 export const TASK_TEXT =
-  "It's lunchtime and you haven't decided where to eat. Find a place you'd actually go to today. You can get to any of the areas shown.";
+  "It's lunchtime and you still haven't decided where to eat (classic). Find a place you'd actually go to today. Every area shown is fair game, getting there is not a problem.";
 
 export const EXPERIENCE_NAMES: Record<Experience, string> = {
   randomizer: "Randomizer",
@@ -14,23 +14,23 @@ export const EXPERIENCE_NAMES: Record<Experience, string> = {
 // Short "how it works" lines for each experience's intro screen.
 export const EXPERIENCE_HOW_TO: Record<Experience, string[]> = {
   randomizer: [
-    "Tell it what you feel like, or tap “Surprise me”.",
-    "It suggests one place at a time. Tap “Show me another” as often as you like.",
-    "When you find a place you'd go to, tap “Let's go here”.",
+    "Tell it what you're craving, or hit “Surprise me” and let fate decide.",
+    "It shows one place at a time. Not feeling it? Tap “Nah, next one” as many times as you want.",
+    "Found the one? Tap “Let's go here”.",
   ],
   discovery: [
-    "Search, filter and compare the list of places.",
-    "Tap any place to see its details.",
-    "When you find a place you'd go to, tap “Let's go here”.",
+    "Search, filter and scroll through all the places.",
+    "Tap any place to see the details: menu, what people like, and heads-ups.",
+    "Found the one? Tap “Let's go here”.",
   ],
 };
 
 export const GIVE_UP_HINT =
-  "If nothing suits you, tap “I can't find a suitable option”. That's a useful answer too.";
+  "If nothing looks good, tap “Nothing works for me, I give up”. Zero judgement, that's useful for us too.";
 
 // Answers to "Do you already know what you feel like eating?"
 export const KNOWS_OPTIONS = [
-  { value: "yes", label: "Yes, I know" },
-  { value: "kind_of", label: "Kind of" },
-  { value: "no", label: "No idea" },
+  { value: "yes", label: "Yep, I know" },
+  { value: "kind_of", label: "Kinda" },
+  { value: "no", label: "No clue 🫠" },
 ];

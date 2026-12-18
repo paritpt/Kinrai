@@ -5,7 +5,7 @@
 // see identical information in each (fair comparison).
 //
 // Each experience adds its own buttons through `actions`
-// (Randomizer: "Let's go here" / "Show me another"; Discovery: "Let's go here" / "Back to results").
+// (Randomizer: "Let's go here" / "Nah, next one"; Discovery: "Let's go here" / "Nah, back to the list").
 // The buttons stay fixed at the bottom of the screen, within thumb reach.
 
 import { useEffect, useRef, type ReactNode } from "react";
@@ -35,12 +35,12 @@ function DetailList({
   if (items.length === 0 && !emptyText) return null;
   const toneClass =
     tone === "good"
-      ? "bg-emerald-50 ring-emerald-200 text-emerald-950"
+      ? "bg-emerald-50 text-emerald-950"
       : tone === "warn"
-        ? "bg-amber-50 ring-amber-200 text-amber-950"
-        : "bg-white ring-stone-200";
+        ? "bg-amber-50 text-amber-950"
+        : "bg-white";
   return (
-    <section className={`rounded-2xl p-4 ring-1 ${toneClass}`}>
+    <section className={`rounded-2xl p-4 ${toneClass}`}>
       <h3 className="font-semibold">{title}</h3>
       {items.length > 0 ? (
         <ul className="mt-2 flex flex-col gap-1 pl-5 [list-style:disc]">
@@ -112,7 +112,7 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           </div>
 
           {/* The known facts */}
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 rounded-2xl bg-white p-4">
             <dt className="text-stone-600">Rating</dt>
             <dd className="flex items-center gap-1">
               <Star />
@@ -128,8 +128,8 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           </dl>
 
           {matchReasons && matchReasons.length > 0 && (
-            <section className="rounded-2xl bg-accent-soft p-4 ring-1 ring-orange-200">
-              <h3 className="font-semibold">Why it matches</h3>
+            <section className="rounded-2xl bg-accent-soft p-4">
+              <h3 className="font-semibold">Why it&apos;s a match</h3>
               <ul className="mt-2 flex flex-col gap-1 pl-5 text-sm [list-style:disc]">
                 {matchReasons.map((reason) => (
                   <li key={reason}>{reason}</li>
@@ -140,7 +140,7 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
 
           {/* Menu and review themes. Same layout for every restaurant. */}
           {restaurant.details.source === "not-found" ? (
-            <p className="rounded-2xl bg-white p-4 text-sm text-stone-600 ring-1 ring-stone-200">
+            <p className="rounded-2xl bg-white p-4 text-sm text-stone-600">
               Menu highlights and review summary aren&apos;t available for this restaurant.
             </p>
           ) : (
@@ -148,7 +148,7 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
               <DetailList title="Menu highlights" items={restaurant.details.menuHighlights} />
               <DetailList title="👍 People like" items={restaurant.details.goodThemes} tone="good" />
               <DetailList
-                title="⚠️ Watch out for"
+                title="⚠️ Heads up"
                 items={restaurant.details.watchOuts}
                 emptyText="No common complaints found."
                 tone="warn"
@@ -160,9 +160,9 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           {/* Made-up restaurants are not labelled (owner decision): their area,
               "Mountain of Madness", already makes that clear. */}
           <p className="text-xs text-stone-500">
-            Rating, reviews, budget and hours come from a list prepared for this test and
-            may not be up to date. Menu and review themes are short summaries and may not be
-            exact. Address and photos aren&apos;t available in this prototype.
+            Fine print: rating, reviews, budget and hours come from a list made for this
+            test and may be out of date. Menu and review notes are short summaries, not
+            gospel. No addresses or photos in this prototype, sorry bestie.
           </p>
 
           {/* Action buttons, stuck to the bottom of the screen while scrolling */}

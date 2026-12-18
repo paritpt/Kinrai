@@ -16,9 +16,9 @@ export default async function StudyWelcome({
   if (!link) {
     return (
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-5 pb-10 pt-2">
-        <h1 className="text-2xl font-bold">This link doesn&apos;t work</h1>
+        <h1 className="text-2xl font-bold">This link is broken 💀</h1>
         <p className="text-stone-600">
-          Please ask the person who sent it for a new link.
+          Ask whoever sent it for a fresh one.
         </p>
       </main>
     );
@@ -30,24 +30,24 @@ export default async function StudyWelcome({
         <p className="text-sm text-stone-600">
           Participant {link.participantId}
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight">Welcome to Kinrai</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight">Hey bestie 👋 welcome to Kinrai</h1>
       </header>
 
       <p>
-        Thanks for helping test Kinrai, an early prototype that helps people in Bangkok
-        decide where to eat. You&apos;ll try two versions, one after the other.
+        Kinrai is an early prototype that helps people in Bangkok pick where to eat,
+        because &ldquo;anything is fine&rdquo; is never actually fine. You&apos;ll try two
+        versions, one after the other.
       </p>
-      <p>There are no right or wrong answers. We&apos;re testing the app, not you.</p>
+      <p>No wrong answers. We&apos;re testing the app, not you. Be brutally honest, it can take it (probably).</p>
 
       {/* PLACEHOLDER wording: what participants must be told about data is
           still an open decision (AGENTS.md section 12). */}
-      <section className="rounded-2xl bg-white p-4 text-sm shadow-sm ring-1 ring-stone-200">
-        <h2 className="font-semibold">What we record</h2>
+      <section className="rounded-2xl bg-white p-4 text-sm">
+        <h2 className="font-semibold">What we record (no cap)</h2>
         <p className="mt-1 text-stone-600">
-          Your participant number, what you tap in the app, and how long each part
-          takes. We don&apos;t record your name, contact details or location. Restaurant
-          details come from a list prepared for this test and may not be fully up to
-          date.
+          Your participant number, what you tap, and how long each part takes. NOT your
+          name, contacts or location. We&apos;re nosy, not creepy. Restaurant info comes
+          from a list made for this test and might be a bit out of date.
         </p>
       </section>
 

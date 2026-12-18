@@ -50,7 +50,7 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
   return (
     <section
       aria-label="Your task"
-      className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200"
+      className="rounded-2xl bg-white p-4"
     >
       <StudyProgress part={session.part} />
       <p className="mt-3">{TASK_TEXT}</p>
@@ -59,7 +59,7 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
         onClick={cantFind}
         className="mt-3 h-10 w-full rounded-full border border-stone-300 bg-white text-sm font-semibold text-stone-700 active:bg-stone-100"
       >
-        I can&apos;t find a suitable option
+        Nothing works for me, I give up 🏳️
       </button>
     </section>
   );

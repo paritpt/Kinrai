@@ -23,8 +23,8 @@ export default function StudyDone() {
   return (
     <StudyMessage
       emoji="🙏"
-      title="All done, thank you!"
-      text="If someone is running this session with you, let them know you've finished. Otherwise you can close this page."
+      title="That's a wrap, you ate! 🙏"
+      text="Thank you, you're all done. If someone is running this session with you, tell them you've finished. Otherwise you can close this page."
     />
   );
 }

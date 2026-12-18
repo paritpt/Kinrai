@@ -21,7 +21,7 @@ export default function StartStudyButton({
       onClick={() => router.push(startStudy(participantId, order))}
       className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong"
     >
-      Start
+      Let&apos;s gooo
     </button>
   );
 }

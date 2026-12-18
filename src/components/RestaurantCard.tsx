@@ -46,7 +46,7 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
 
         {/* Rating badge and budget pill */}
         <span className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 ring-1 ring-amber-200">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5">
             <Star />
             <span className="font-semibold">{formatRating(r)}</span>
             <span className="text-stone-600">({formatReviews(r)})</span>
@@ -71,7 +71,7 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
             {topWatchOut && (
               <span className="rounded-lg bg-amber-50 px-2 py-1 text-amber-900">
                 <span aria-hidden="true">⚠️ </span>
-                <span className="sr-only">Watch out: </span>
+                <span className="sr-only">Heads up: </span>
                 {topWatchOut}
               </span>
             )}

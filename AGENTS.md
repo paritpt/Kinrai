@@ -184,7 +184,7 @@ Do not introduce opaque ranking or personalization in the MVP. Make the selectio
 - Display matching restaurant results.
 - Open a restaurant detail view.
 - Clear filters.
-- A "Let's go here" action on a restaurant (same label as the Randomizer; renamed from "I'd choose this" 2026-12-18), plus "Back to results" in the detail view, so the participant can end the task and time to decision can be measured. (Confirmed 2026-12-18)
+- A "Let's go here" action on a restaurant (same label as the Randomizer; renamed from "I'd choose this" 2026-12-18), plus "Nah, back to the list" (was "Back to results") in the detail view, so the participant can end the task and time to decision can be measured. (Confirmed 2026-12-18)
 
 Search and filters must work against the local dataset; do not build decorative controls that do nothing.
 
@@ -399,7 +399,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Event collection plan: build both experiences first with `track()` logging locally. Add a minimal remote event store as the last step before user testing (see Section 8). This is a deliberate, limited scope change: a database for event logging only, not for restaurant data. The owner gives explicit approval again at that step before any backend work starts.
 - Cuisine labels (2026-12-18): Thai, Northern Thai, Isan (Northeastern Thai), Thai-Chinese, Japanese, Italian, Middle Eastern, Seafood, Hot pot / Shabu, Café / Breakfast. All 20 restaurants have owner-verified cuisine.
 - Participant link (2026-12-18): `/study?p=P03&order=AB` sets participant ID and experience order. The plain home page `/` is the owner/demo view.
-- Discovery gets a choose action (2026-12-18). Both experiences use the same label, "Let's go here"; Discovery's detail view also has "Back to results", its equivalent of the Randomizer's "Show me another" (2026-12-18).
+- Discovery gets a choose action (2026-12-18). Both experiences use the same label, "Let's go here"; Discovery's detail view also has "Nah, back to the list", its equivalent of the Randomizer's "Nah, next one" (2026-12-18).
 - Decision confidence is asked after each experience on a 1–5 scale (2026-12-18), but skipped when the participant tapped "I can't find a suitable option" (2026-12-18).
 - Research design (2026-12-18): one neutral task for both experiences (not a different scenario per experience), plus the "do you already know what you feel like eating?" question before each part and interview questions about which situation each experience fits.
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
@@ -439,6 +439,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "Let's go here" / "Back to results". Logic in `src/features/discovery/search.ts`.
 8b. ✅ Research improvements (2026-12-18): menu highlights and 👍/⚠️ review themes on the shared card and detail view; Randomizer "Surprise me"; intro screen per part with the "know what to eat?" question; "I can't find a suitable option" button (no rating afterwards); task without a fixed budget; new events and owner JSON download (covers most of step 9). Verified in headless Chrome at 393×852: AB choosing, BA giving up, events, page widths.
 8c. ✅ Visual refresh (2026-12-18): "Kinrai · กินไรดี?" header, warm background, chili-orange accent, cuisine emoji (chips and card tile, no photos), rating and budget pills, green/amber theme boxes, detail buttons fixed at the bottom, "Part 1 of 2" progress bar. Shared styles in `src/components/ui.ts`, emoji in `src/features/restaurants/cuisineEmoji.ts`. Always light mode. Both experiences get the same polish; no dice animation, so A doesn't look more exciting than B.
+8d. ✅ Playful wording (owner request 2026-12-18): Gen Z / silly tone, applied equally to both experiences, but the meaning of the task, the know-what-to-eat question and the 1–5 question is unchanged. Renamed buttons: "Show me another" → "Nah, next one"; "Back to results" → "Nah, back to the list"; "I can't find a suitable option" → "Nothing works for me, I give up 🏳️"; "Let's go here" unchanged. Watch-outs are titled "⚠️ Heads up" (not "red flags", to avoid making minor complaints sound worse). Event names and saved values are unchanged. Info boxes have no outline; only restaurant cards and buttons do.
 
 **Next**
 9. Event tracking review: check every P0 event fires with consistent payloads; add an owner button to download events as JSON.

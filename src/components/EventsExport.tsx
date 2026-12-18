@@ -48,7 +48,7 @@ export default function EventsExport() {
   }
 
   return (
-    <section className="rounded-2xl bg-white p-4 text-sm shadow-sm ring-1 ring-stone-200">
+    <section className="rounded-2xl bg-white p-4 text-sm">
       <h2 className="font-semibold">Recorded events (this device)</h2>
       <p className="mt-1 text-stone-600">
         {count} {count === 1 ? "event" : "events"} saved in this browser. Events stay on the

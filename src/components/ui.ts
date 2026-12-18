@@ -5,11 +5,11 @@ export const ui = {
   // Main action, e.g. "Let's go here"
   primaryButton:
     "flex h-12 w-full items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong disabled:opacity-40",
-  // Second action, e.g. "Show me another"
+  // Second action, e.g. "Nah, next one"
   secondaryButton:
     "flex h-12 w-full items-center justify-center rounded-full border border-stone-300 bg-white px-5 font-semibold text-stone-800 active:bg-stone-100 disabled:opacity-40",
-  // White box with a soft shadow
-  card: "rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200",
+  // Plain white info box (no outline: only cards and buttons get outlines)
+  panel: "rounded-2xl bg-white p-4",
   // Grey helper text
   muted: "text-stone-600",
   // Standard page column (phone width, centred on bigger screens)

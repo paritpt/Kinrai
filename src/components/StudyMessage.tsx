@@ -14,7 +14,7 @@ export default function StudyMessage({
 }) {
   return (
     <main className={ui.page}>
-      <div className={`${ui.card} mt-4 flex flex-col gap-3 text-center`}>
+      <div className={`${ui.panel} mt-4 flex flex-col gap-3 text-center`}>
         {emoji && (
           <span aria-hidden="true" className="text-5xl">
             {emoji}

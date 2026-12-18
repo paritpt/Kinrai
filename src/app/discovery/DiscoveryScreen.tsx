@@ -114,11 +114,11 @@ export default function DiscoveryScreen() {
   // Demo view only: confirmation after choosing.
   if (chosen) {
     return (
-      <div className={`${ui.card} flex flex-col gap-4 text-center`}>
+      <div className={`${ui.panel} flex flex-col gap-4 text-center`}>
         <span aria-hidden="true" className="text-5xl">🎉</span>
-        <h2 className="text-2xl font-bold">Enjoy your meal at {chosen.name}!</h2>
+        <h2 className="text-2xl font-bold">Enjoy your meal at {chosen.name}! 🍽️</h2>
         <button type="button" onClick={() => setChosen(null)} className={secondaryButton}>
-          Back to results
+          Back to the list
         </button>
       </div>
     );
@@ -154,7 +154,7 @@ export default function DiscoveryScreen() {
       </form>
 
       <FilterChips
-        legend="Cuisine"
+        legend="What are you craving?"
         name="cuisine"
         options={CUISINE_OPTIONS}
         value={cuisineId}
@@ -162,7 +162,7 @@ export default function DiscoveryScreen() {
         scroll
       />
       <FilterChips
-        legend="Budget per person"
+        legend="How much are you spending? (per person)"
         name="budget"
         options={BUDGET_CHIP_OPTIONS}
         value={budgetId}
@@ -184,8 +184,8 @@ export default function DiscoveryScreen() {
       </div>
 
       {results.length === 0 ? (
-        <div className={`${ui.card} flex flex-col gap-3`}>
-          <p className="text-lg font-bold">No places match</p>
+        <div className={`${ui.panel} flex flex-col gap-3`}>
+          <p className="text-lg font-bold">Nothing matches 😭</p>
           <p className="text-sm text-stone-600">Try fewer filters or a different search.</p>
           <button type="button" onClick={clearAll} className={secondaryButton}>
             Clear filters
@@ -207,13 +207,13 @@ export default function DiscoveryScreen() {
         matchReasons={open ? discoveryMatchReasons(open, filters) : undefined}
         actions={
           // Same choose label as the Randomizer, so both experiences match.
-          // "Back to results" is Discovery's equivalent of "Show me another".
+          // "Nah, back to the list" is Discovery's equivalent of "Nah, next one".
           <>
             <button type="button" onClick={choose} className={primaryButton}>
               Let&apos;s go here
             </button>
             <button type="button" onClick={() => setOpen(null)} className={secondaryButton}>
-              Back to results
+              Nah, back to the list
             </button>
           </>
         }

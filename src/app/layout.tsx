@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             wander off to the owner page by accident. */}
         <header className="mx-auto flex w-full max-w-md items-baseline gap-2 px-5 pb-2 pt-5">
           <span className="text-xl font-extrabold tracking-tight text-accent">Kinrai</span>
-          <span className="text-sm text-stone-500">กินไรดี? · What should I eat?</span>
+          <span className="text-sm text-stone-500">กินไรดี? · the eternal question</span>
         </header>
         {children}
       </body>

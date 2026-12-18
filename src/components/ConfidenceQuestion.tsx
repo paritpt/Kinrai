@@ -19,7 +19,7 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
     <div className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 text-lg font-medium">
-          How confident are you in the choice you just made?
+          How sure are you about the place you just picked?
         </legend>
         {/* Five round buttons. They are real radio inputs, so screen readers
             and keyboards work too. */}
@@ -46,8 +46,8 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
           ))}
         </div>
         <div className="flex justify-between text-sm text-stone-600">
-          <span>1 = not at all confident</span>
-          <span>5 = very confident</span>
+          <span>1 = not sure at all</span>
+          <span>5 = 100% sure</span>
         </div>
       </fieldset>
 
@@ -64,7 +64,7 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
         onClick={() => onSubmit(null)}
         className="text-sm text-stone-600 underline underline-offset-4"
       >
-        Skip this question
+        Skip this one
       </button>
     </div>
   );

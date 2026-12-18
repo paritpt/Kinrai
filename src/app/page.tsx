@@ -35,7 +35,7 @@ export default function OwnerHome() {
 
       <EventsExport />
 
-      <section className="rounded-2xl bg-white p-4 text-sm shadow-sm ring-1 ring-stone-200">
+      <section className="rounded-2xl bg-white p-4 text-sm">
         <h2 className="font-semibold">Test links</h2>
         <p className="mt-1 text-stone-600">
           Participants open /study?p=P03&amp;order=AB (P01–P99, AB or BA). Try the flow

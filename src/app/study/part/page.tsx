@@ -42,13 +42,13 @@ export default function StudyPartIntro() {
         <h1 className="mt-3 text-3xl font-bold tracking-tight">{EXPERIENCE_NAMES[experience]}</h1>
       </header>
 
-      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200">
-        <h2 className="font-semibold">Your task</h2>
+      <section className="rounded-2xl bg-white p-4">
+        <h2 className="font-semibold">Your mission</h2>
         <p className="mt-1">{TASK_TEXT}</p>
       </section>
 
       <section>
-        <h2 className="font-semibold">How it works</h2>
+        <h2 className="font-semibold">How this works</h2>
         <ul className="mt-1 list-disc pl-5">
           {EXPERIENCE_HOW_TO[experience].map((line) => (
             <li key={line}>{line}</li>
@@ -58,7 +58,7 @@ export default function StudyPartIntro() {
       </section>
 
       <FilterChips
-        legend="Right now, do you already know what you feel like eating?"
+        legend="Be honest: right now, do you already know what you're craving?"
         name="knows"
         options={KNOWS_OPTIONS}
         value={knows}
@@ -71,7 +71,7 @@ export default function StudyPartIntro() {
         onClick={() => router.push(startPart(session, knows))}
         className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong disabled:opacity-40"
       >
-        Start part {session.part}
+        Start part {session.part} 🚀
       </button>
     </main>
   );
