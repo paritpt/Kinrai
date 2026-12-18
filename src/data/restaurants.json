@@ -1,0 +1,26 @@
+[
+  { "id": "chim-chim-bangkok", "name": "Chim Chim Bangkok", "area": "Siam–Chidlom", "rating": 4.6, "reviewCount": 1038, "budgetMin": 200, "budgetMax": 1200, "hours": "7:00–23:00", "cuisine": ["Italian"], "cuisineStatus": "verified" },
+  { "id": "inter-restaurants", "name": "Inter Restaurants", "area": "Siam–Chidlom", "rating": 4.4, "reviewCount": 3136, "budgetMin": 200, "budgetMax": 400, "hours": "11:00–20:30", "cuisine": ["Thai"], "cuisineStatus": "verified" },
+  { "id": "korata", "name": "KORATA", "area": "Siam–Chidlom", "rating": 4.8, "reviewCount": 2367, "budgetMin": 200, "budgetMax": 600, "hours": "11:30–22:00", "cuisine": ["Thai"], "cuisineStatus": "verified" },
+  { "id": "pasta-ama-siam-center", "name": "Pasta Ama Siam Center", "area": "Siam–Chidlom", "rating": 4.9, "reviewCount": 4931, "budgetMin": 200, "budgetMax": 400, "hours": "10:00–21:00", "cuisine": ["Italian"], "cuisineStatus": "verified" },
+
+  { "id": "kopihub-prime-ari", "name": "Kopihub Prime Ari", "area": "Ari", "rating": 4.8, "reviewCount": 3639, "budgetMin": 200, "budgetMax": 400, "hours": "9:00–21:00", "cuisine": ["Café / Breakfast"], "cuisineStatus": "verified" },
+  { "id": "ongtong-khao-soi-ari", "name": "Ongtong Khao Soi Ari", "area": "Ari", "rating": 4.3, "reviewCount": 1947, "budgetMin": 200, "budgetMax": 400, "hours": "9:00–20:30", "cuisine": ["Northern Thai"], "cuisineStatus": "verified" },
+  { "id": "fishmonger-ari", "name": "Fishmonger Ari", "area": "Ari", "rating": 4.4, "reviewCount": 1178, "budgetMin": 400, "budgetMax": 600, "hours": "12:00–22:00", "cuisine": ["Seafood"], "cuisineStatus": "verified" },
+  { "id": "shabu-moto-ari", "name": "Shabu Moto Ari", "area": "Ari", "rating": 4.8, "reviewCount": 1498, "budgetMin": 600, "budgetMax": 1000, "hours": "12:00–21:30", "cuisine": ["Hot pot / Shabu"], "cuisineStatus": "verified" },
+
+  { "id": "savoey-terminal-21-asok", "name": "Savoey @ Terminal 21 Asok", "area": "Asok–Phrom Phong", "rating": 4.6, "reviewCount": 4182, "budgetMin": 200, "budgetMax": 1200, "hours": "10:00–22:00", "cuisine": ["Thai"], "cuisineStatus": "verified" },
+  { "id": "breakfast-story-phrom-phong", "name": "Breakfast Story Phrom Phong", "area": "Asok–Phrom Phong", "rating": 4.6, "reviewCount": 2414, "budgetMin": 200, "budgetMax": 400, "hours": "7:00–23:00", "cuisine": ["Café / Breakfast"], "cuisineStatus": "verified" },
+  { "id": "kobe-tonteki-phrom-phong", "name": "Kobe Tonteki Phrom Phong", "area": "Asok–Phrom Phong", "rating": 4.6, "reviewCount": 2070, "budgetMin": 200, "budgetMax": 400, "hours": "11:00–21:30", "cuisine": ["Japanese"], "cuisineStatus": "verified" },
+  { "id": "elbasha-asok", "name": "Elbasha Asok Branch", "area": "Asok–Phrom Phong", "rating": 4.7, "reviewCount": 3465, "budgetMin": 200, "budgetMax": 600, "hours": "9:00–3:00", "cuisine": ["Middle Eastern"], "cuisineStatus": "verified" },
+
+  { "id": "baan-somtum-sathorn", "name": "Baan Somtum Sathorn", "area": "Silom–Sathorn", "rating": 4.4, "reviewCount": 3818, "budgetMin": 400, "budgetMax": 600, "hours": "11:00–22:00", "cuisine": ["Isan (Northeastern Thai)"], "cuisineStatus": "verified" },
+  { "id": "khao-soi-soi-convent-silom", "name": "Khao-Sō-i Soi Convent Silom", "area": "Silom–Sathorn", "rating": 4.8, "reviewCount": 5309, "budgetMin": 200, "budgetMax": 400, "hours": "10:30–21:00", "cuisine": ["Northern Thai"], "cuisineStatus": "verified" },
+  { "id": "charoen-saeng-silom", "name": "Charoen Saeng Silom", "area": "Silom–Sathorn", "rating": 4.4, "reviewCount": 2694, "budgetMin": 1, "budgetMax": 200, "hours": "7:00–13:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified" },
+  { "id": "teppen-sathorn", "name": "Teppen Sathorn", "area": "Silom–Sathorn", "rating": 4.8, "reviewCount": 4217, "budgetMin": 400, "budgetMax": 1600, "hours": "11:00–24:00", "cuisine": ["Japanese"], "cuisineStatus": "verified" },
+
+  { "id": "the-island-bangkok", "name": "The Island Bangkok", "area": "Old Town", "rating": 4.9, "reviewCount": 23459, "budgetMin": 200, "budgetMax": 400, "hours": "7:00–2:00", "cuisine": ["Thai"], "cuisineStatus": "verified" },
+  { "id": "on-lok-yun", "name": "On Lok Yun", "area": "Old Town", "rating": 4.5, "reviewCount": 2452, "budgetMin": 1, "budgetMax": 200, "hours": "6:00–14:30", "cuisine": ["Café / Breakfast"], "cuisineStatus": "verified" },
+  { "id": "krua-apsorn-1977", "name": "Absorn Thai Bistro (Krua Apsorn 1977)", "area": "Old Town", "rating": 4.9, "reviewCount": 3303, "budgetMin": 200, "budgetMax": 400, "hours": "9:30–22:00", "cuisine": ["Thai"], "cuisineStatus": "verified" },
+  { "id": "rongros", "name": "Rongros", "area": "Old Town", "rating": 4.7, "reviewCount": 5160, "budgetMin": 400, "budgetMax": 1400, "hours": "11:00–15:00 & 17:00–22:00", "cuisine": ["Thai"], "cuisineStatus": "verified" }
+]
