@@ -1,10 +1,10 @@
 [
-  { "id": "chim-chim-bangkok", "name": "Chim Chim Bangkok", "area": "Siam–Chidlom", "rating": 4.6, "reviewCount": 1038, "budgetMin": 200, "budgetMax": 1200, "hours": "7:00–23:00", "cuisine": ["Italian"], "cuisineStatus": "verified" },
+  { "id": "chim-chim-bangkok", "name": "Chim Chim Bangkok", "area": "Siam–Chidlom", "rating": 4.6, "reviewCount": 1038, "budgetMin": 200, "budgetMax": 1200, "hours": "7:00–23:00", "cuisine": ["Café / Breakfast"], "cuisineStatus": "verified" },
   { "id": "inter-restaurants", "name": "Inter Restaurants", "area": "Siam–Chidlom", "rating": 4.4, "reviewCount": 3136, "budgetMin": 200, "budgetMax": 400, "hours": "11:00–20:30", "cuisine": ["Thai"], "cuisineStatus": "verified" },
   { "id": "korata", "name": "KORATA", "area": "Siam–Chidlom", "rating": 4.8, "reviewCount": 2367, "budgetMin": 200, "budgetMax": 600, "hours": "11:30–22:00", "cuisine": ["Thai"], "cuisineStatus": "verified" },
   { "id": "pasta-ama-siam-center", "name": "Pasta Ama Siam Center", "area": "Siam–Chidlom", "rating": 4.9, "reviewCount": 4931, "budgetMin": 200, "budgetMax": 400, "hours": "10:00–21:00", "cuisine": ["Italian"], "cuisineStatus": "verified" },
 
-  { "id": "kopihub-prime-ari", "name": "Kopihub Prime Ari", "area": "Ari", "rating": 4.8, "reviewCount": 3639, "budgetMin": 200, "budgetMax": 400, "hours": "9:00–21:00", "cuisine": ["Café / Breakfast"], "cuisineStatus": "verified" },
+  { "id": "kopihub-prime-ari", "name": "Kopihub Prime Ari", "area": "Ari", "rating": 4.8, "reviewCount": 3639, "budgetMin": 200, "budgetMax": 400, "hours": "9:00–21:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified" },
   { "id": "ongtong-khao-soi-ari", "name": "Ongtong Khao Soi Ari", "area": "Ari", "rating": 4.3, "reviewCount": 1947, "budgetMin": 200, "budgetMax": 400, "hours": "9:00–20:30", "cuisine": ["Northern Thai"], "cuisineStatus": "verified" },
   { "id": "fishmonger-ari", "name": "Fishmonger Ari", "area": "Ari", "rating": 4.4, "reviewCount": 1178, "budgetMin": 400, "budgetMax": 600, "hours": "12:00–22:00", "cuisine": ["Seafood"], "cuisineStatus": "verified" },
   { "id": "shabu-moto-ari", "name": "Shabu Moto Ari", "area": "Ari", "rating": 4.8, "reviewCount": 1498, "budgetMin": 600, "budgetMax": 1000, "hours": "12:00–21:30", "cuisine": ["Hot pot / Shabu"], "cuisineStatus": "verified" },

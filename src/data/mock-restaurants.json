@@ -46,5 +46,5 @@
   { "id": "mock-khao-man-gai-next-door", "name": "Khao Man Gai Next Door", "area": "Mountain of Madness", "rating": 4.4, "reviewCount": 1910, "budgetMin": 1, "budgetMax": 200, "hours": "6:00–15:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified", "isMock": true },
   { "id": "mock-ba-mee-maybe", "name": "Ba Mee Maybe", "area": "Mountain of Madness", "rating": 4.5, "reviewCount": 870, "budgetMin": 1, "budgetMax": 200, "hours": "8:00–16:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified", "isMock": true },
   { "id": "mock-duck-duck-roast", "name": "Duck Duck Roast", "area": "Mountain of Madness", "rating": 4.3, "reviewCount": 1145, "budgetMin": 200, "budgetMax": 400, "hours": "10:00–20:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified", "isMock": true },
-  { "id": "mock-jok-of-the-town", "name": "Jok of the Town", "area": "Mountain of Madness", "rating": 4.2, "reviewCount": 610, "budgetMin": 1, "budgetMax": 200, "hours": "6:00–12:00", "cuisine": ["Thai-Chinese"], "cuisineStatus": "verified", "isMock": true }
+  { "id": "mock-gnocchi-gnocchi", "name": "Gnocchi Gnocchi (Who's There?)", "area": "Mountain of Madness", "rating": 4.3, "reviewCount": 640, "budgetMin": 200, "budgetMax": 400, "hours": "11:00–21:00", "cuisine": ["Italian"], "cuisineStatus": "verified", "isMock": true }
 ]

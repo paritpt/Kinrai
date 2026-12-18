@@ -17,11 +17,11 @@
       "name": "Chim Chim Bangkok",
       "area": "Siam–Chidlom",
       "proposedCuisine": [
-        "Italian"
+        "Café / Breakfast"
       ],
       "status": "verified",
       "confidence": "owner",
-      "basis": "Confirmed by product owner on 2026-12-18."
+      "basis": "Changed from Italian on 2026-12-18 by owner instruction: web reviews describe it as a breakfast café (also serves pizza and pasta)."
     },
     {
       "name": "Inter Restaurants",
@@ -57,11 +57,11 @@
       "name": "Kopihub Prime Ari",
       "area": "Ari",
       "proposedCuisine": [
-        "Café / Breakfast"
+        "Thai-Chinese"
       ],
       "status": "verified",
       "confidence": "owner",
-      "basis": "Confirmed by product owner on 2026-12-18."
+      "basis": "Changed from Café / Breakfast on 2026-12-18 by owner instruction: web reviews describe it as a dim sum restaurant."
     },
     {
       "name": "Ongtong Khao Soi Ari",

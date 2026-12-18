@@ -36,6 +36,18 @@ export const CUISINE_LABELS = [
 export type Area = (typeof AREAS)[number];
 export type CuisineLabel = (typeof CUISINE_LABELS)[number];
 
+// Menu highlights and review themes.
+//   "web-reviews" = summarised from public reviews (real places, approximate)
+//   "made-up"     = invented, for made-up places
+//   "not-found"   = nothing reliable found; the screen shows "not available"
+export type RestaurantDetails = {
+  source: "web-reviews" | "made-up" | "not-found";
+  menuHighlights: string[];
+  goodThemes: string[]; // what people like
+  watchOuts: string[]; // common complaints
+  sources: string[]; // web pages used (real places only)
+};
+
 export type Restaurant = {
   id: string; // short unique key, e.g. "pasta-ama-siam-center"
   name: string; // as supplied by the product owner
@@ -48,6 +60,7 @@ export type Restaurant = {
   cuisine: CuisineLabel[]; // only owner-verified labels go here
   cuisineStatus: "verified";
   isMock?: boolean; // true = made-up restaurant for the prototype, not a real place
+  details: RestaurantDetails; // menu and review themes (from restaurant-details.json)
   // Unknown details (address, coordinates, menu, images) are deliberately
   // not included until they are supplied or verified.
 };

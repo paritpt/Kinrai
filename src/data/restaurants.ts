@@ -4,6 +4,7 @@
 
 import rawRestaurants from "./restaurants.json"; // the 20 real, owner-supplied restaurants
 import rawMockRestaurants from "./mock-restaurants.json"; // made-up ones (isMock: true)
+import rawDetails from "./restaurant-details.json"; // menus and review themes, by id
 import {
   AREAS,
   CUISINE_LABELS,
@@ -11,7 +12,26 @@ import {
   type Area,
   type CuisineLabel,
   type Restaurant,
+  type RestaurantDetails,
 } from "@/types/restaurant";
+
+// Look up the menu and review themes for one restaurant id (like a JOIN on id).
+// Every restaurant must have an entry; missing lists become empty lists.
+const detailsById = rawDetails.details as Record<string, Partial<RestaurantDetails>>;
+function detailsFor(id: string, isMock: boolean): RestaurantDetails {
+  const d = detailsById[id];
+  if (!d) throw new Error(`restaurant-details.json: no entry for "${id}"`);
+  if (isMock !== (d.source === "made-up")) {
+    throw new Error(`restaurant-details.json: "${id}" source must be "made-up" only for made-up places`);
+  }
+  return {
+    source: d.source ?? "not-found",
+    menuHighlights: d.menuHighlights ?? [],
+    goodThemes: d.goodThemes ?? [],
+    watchOuts: d.watchOuts ?? [],
+    sources: d.sources ?? [],
+  };
+}
 
 // Check one record has every field with a sensible value.
 // Like running a SQL CHECK on each row: if something is wrong (a typo in an
@@ -35,7 +55,7 @@ function checkRestaurant(r: (typeof rawRestaurants)[number] & { isMock?: boolean
       problem(`has unknown cuisine "${c}"`);
     }
   }
-  return r as Restaurant;
+  return { ...r, details: detailsFor(r.id, Boolean(r.isMock)) } as Restaurant;
 }
 
 // Run the check once, when the app loads. Real restaurants first, then made-up ones.
@@ -45,6 +65,10 @@ const restaurants: Restaurant[] = [...rawRestaurants, ...rawMockRestaurants].map
 const ids = new Set(restaurants.map((r) => r.id));
 if (ids.size !== restaurants.length) {
   throw new Error("restaurants.json: two restaurants share the same id");
+}
+// And that the details file has no entries for restaurants that don't exist.
+for (const id of Object.keys(detailsById)) {
+  if (!ids.has(id)) throw new Error(`restaurant-details.json: unknown id "${id}"`);
 }
 
 // Returns all restaurants. Callers do their own filtering.

@@ -96,6 +96,12 @@ To give every cuisine 6 options, the owner approved 40 made-up restaurants with 
 - No "Made up" label is shown in the UI (owner decision 2026-12-18): the area "Mountain of Madness" already signals they aren't real places.
 - Open question before user testing: whether participants see them, and whether the funny names would bias choices.
 
+#### Menu highlights and review themes (owner decision 2026-12-18)
+- Stored in `src/data/restaurant-details.json`, keyed by restaurant id, separate from the supplied data. Fields: `source`, `menuHighlights`, `goodThemes`, `watchOuts`, `sources`.
+- Real restaurants: short summaries of public web reviews and guides (gathered 2026-12-18, approximate, not independently verified, some from other branches), with source URLs. KORATA and Kobe Tonteki: nothing reliable found, so `"source": "not-found"` and the UI shows "not available". Never invent these for real places.
+- Made-up restaurants: invented themes and menus (`"source": "made-up"`).
+- Cuisine changes by owner instruction (2026-12-18), based on web reviews: Chim Chim Bangkok → Café / Breakfast (was Italian); Kopihub Prime Ari → Thai-Chinese (was Café / Breakfast). One made-up Thai-Chinese place was replaced by a made-up Italian one to keep 6 per cuisine.
+
 #### Cuisine tags (confirmed process)
 The supplied data has no cuisine field, but cuisine filtering is a P0 feature in both experiences. Handle it like this:
 1. The agent may propose cuisine tags, but only in a separate file (`src/data/cuisine-proposals.json`). Each entry is marked `"status": "proposed"` and says what the proposal is based on (for example "restaurant name and general knowledge, not checked"). Never write proposals into `restaurants.json`, and never guess silently.
