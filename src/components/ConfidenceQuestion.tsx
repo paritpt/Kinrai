@@ -29,8 +29,8 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
               key={n}
               className={`relative flex h-12 flex-1 cursor-pointer items-center justify-center rounded-full border text-lg font-medium ${
                 score === n
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-zinc-300 dark:border-zinc-700"
+                  ? "border-accent bg-accent text-white"
+                  : "border-stone-300 bg-white"
               }`}
             >
               <input
@@ -45,7 +45,7 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
             </label>
           ))}
         </div>
-        <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="flex justify-between text-sm text-stone-600">
           <span>1 = not at all confident</span>
           <span>5 = very confident</span>
         </div>
@@ -55,14 +55,14 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
         type="button"
         disabled={score === null}
         onClick={() => onSubmit(score)}
-        className="h-12 rounded-full bg-foreground font-medium text-background disabled:opacity-40"
+        className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong disabled:opacity-40"
       >
         {submitLabel}
       </button>
       <button
         type="button"
         onClick={() => onSubmit(null)}
-        className="text-sm text-zinc-600 underline dark:text-zinc-400"
+        className="text-sm text-stone-600 underline underline-offset-4"
       >
         Skip this question
       </button>

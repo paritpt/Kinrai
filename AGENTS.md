@@ -438,6 +438,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 7. ✅ Experience A, Randomizer (`/randomizer`): cuisine + budget, random pick, "Show me another", "Let's go here", empty states. Logic in `src/features/randomizer/randomizer.ts`.
 8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "Let's go here" / "Back to results". Logic in `src/features/discovery/search.ts`.
 8b. ✅ Research improvements (2026-12-18): menu highlights and 👍/⚠️ review themes on the shared card and detail view; Randomizer "Surprise me"; intro screen per part with the "know what to eat?" question; "I can't find a suitable option" button (no rating afterwards); task without a fixed budget; new events and owner JSON download (covers most of step 9). Verified in headless Chrome at 393×852: AB choosing, BA giving up, events, page widths.
+8c. ✅ Visual refresh (2026-12-18): "Kinrai · กินไรดี?" header, warm background, chili-orange accent, cuisine emoji (chips and card tile, no photos), rating and budget pills, green/amber theme boxes, detail buttons fixed at the bottom, "Part 1 of 2" progress bar. Shared styles in `src/components/ui.ts`, emoji in `src/features/restaurants/cuisineEmoji.ts`. Always light mode. Both experiences get the same polish; no dice animation, so A doesn't look more exciting than B.
 
 **Next**
 9. Event tracking review: check every P0 event fires with consistent payloads; add an owner button to download events as JSON.

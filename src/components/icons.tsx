@@ -12,6 +12,21 @@ export function Star() {
   );
 }
 
+export function Search() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      className="h-5 w-5 fill-none stroke-current"
+      strokeWidth={2}
+      strokeLinecap="round"
+    >
+      <circle cx="9" cy="9" r="6" />
+      <path d="M13.5 13.5L18 18" />
+    </svg>
+  );
+}
+
 export function Close() {
   return (
     <svg

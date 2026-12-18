@@ -48,9 +48,9 @@ export default function EventsExport() {
   }
 
   return (
-    <section className="rounded-2xl border border-zinc-300 p-4 text-sm dark:border-zinc-700">
-      <h2 className="font-medium">Recorded events (this device)</h2>
-      <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+    <section className="rounded-2xl bg-white p-4 text-sm shadow-sm ring-1 ring-stone-200">
+      <h2 className="font-semibold">Recorded events (this device)</h2>
+      <p className="mt-1 text-stone-600">
         {count} {count === 1 ? "event" : "events"} saved in this browser. Events stay on the
         device they happened on.
       </p>
@@ -59,7 +59,7 @@ export default function EventsExport() {
           type="button"
           onClick={download}
           disabled={count === 0}
-          className="h-10 flex-1 rounded-full bg-foreground font-medium text-background disabled:opacity-40"
+          className="h-10 flex-1 rounded-full bg-accent font-semibold text-white disabled:opacity-40"
         >
           Download JSON
         </button>
@@ -67,7 +67,7 @@ export default function EventsExport() {
           type="button"
           onClick={clear}
           disabled={count === 0}
-          className="h-10 flex-1 rounded-full border border-foreground font-medium disabled:opacity-40"
+          className="h-10 flex-1 rounded-full border border-stone-300 bg-white font-semibold disabled:opacity-40"
         >
           Clear
         </button>

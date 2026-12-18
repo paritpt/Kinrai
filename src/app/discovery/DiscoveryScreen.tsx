@@ -19,15 +19,15 @@ import { finishPart, isActivePart } from "@/features/study/session";
 import { useStudySession } from "@/features/study/useStudySession";
 import { track } from "@/tracking/events";
 import { CUISINE_LABELS, type CuisineLabel, type Restaurant } from "@/types/restaurant";
+import { Search } from "@/components/icons";
+import { ui } from "@/components/ui";
+import { cuisineChipOptions } from "@/features/restaurants/cuisineEmoji";
 
-const CUISINE_OPTIONS = [
-  { value: "any", label: "Any" },
-  ...CUISINE_LABELS.map((c) => ({ value: c, label: c })),
-];
+const CUISINE_OPTIONS = cuisineChipOptions(CUISINE_LABELS);
 const BUDGET_CHIP_OPTIONS = BUDGET_OPTIONS.map((b) => ({ value: b.id, label: b.label }));
 
-const primaryButton = "h-12 w-full rounded-full bg-foreground font-medium text-background";
-const secondaryButton = "h-12 w-full rounded-full border border-foreground font-medium";
+const primaryButton = ui.primaryButton;
+const secondaryButton = ui.secondaryButton;
 
 export default function DiscoveryScreen() {
   const router = useRouter();
@@ -114,8 +114,9 @@ export default function DiscoveryScreen() {
   // Demo view only: confirmation after choosing.
   if (chosen) {
     return (
-      <div className="flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold">Enjoy your meal at {chosen.name}!</h2>
+      <div className={`${ui.card} flex flex-col gap-4 text-center`}>
+        <span aria-hidden="true" className="text-5xl">🎉</span>
+        <h2 className="text-2xl font-bold">Enjoy your meal at {chosen.name}!</h2>
         <button type="button" onClick={() => setChosen(null)} className={secondaryButton}>
           Back to results
         </button>
@@ -133,18 +134,23 @@ export default function DiscoveryScreen() {
           (document.activeElement as HTMLElement | null)?.blur();
         }}
       >
-        <label htmlFor="discovery-search" className="mb-2 block font-medium">
+        <label htmlFor="discovery-search" className="sr-only">
           Search
         </label>
-        <input
-          id="discovery-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Name, cuisine or area"
-          autoComplete="off"
-          className="h-12 w-full rounded-full border border-zinc-300 bg-transparent px-5 dark:border-zinc-700"
-        />
+        <div className="relative">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
+            <Search />
+          </span>
+          <input
+            id="discovery-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, cuisine or area"
+            autoComplete="off"
+            className="h-12 w-full rounded-full bg-white pl-11 pr-5 shadow-sm ring-1 ring-stone-200 outline-none placeholder:text-stone-400 focus:ring-2 focus:ring-accent"
+          />
+        </div>
       </form>
 
       <FilterChips
@@ -166,21 +172,21 @@ export default function DiscoveryScreen() {
 
       <div className="flex items-baseline justify-between">
         {/* aria-live: screen readers announce the new count when it changes */}
-        <p aria-live="polite" className="font-medium">
+        <p aria-live="polite" className="font-semibold">
           {results.length} {results.length === 1 ? "place" : "places"}
-          <span className="font-normal text-zinc-600 dark:text-zinc-400"> · sorted by rating</span>
+          <span className="font-normal text-stone-500"> · sorted by rating</span>
         </p>
         {anyFilterOn && (
-          <button type="button" onClick={clearAll} className="text-sm underline">
+          <button type="button" onClick={clearAll} className="text-sm font-medium text-accent underline underline-offset-4">
             Clear filters
           </button>
         )}
       </div>
 
       {results.length === 0 ? (
-        <div className="flex flex-col gap-3 rounded-2xl border border-zinc-300 p-4 dark:border-zinc-700">
-          <p className="font-medium">No places match</p>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">Try fewer filters or a different search.</p>
+        <div className={`${ui.card} flex flex-col gap-3`}>
+          <p className="text-lg font-bold">No places match</p>
+          <p className="text-sm text-stone-600">Try fewer filters or a different search.</p>
           <button type="button" onClick={clearAll} className={secondaryButton}>
             Clear filters
           </button>

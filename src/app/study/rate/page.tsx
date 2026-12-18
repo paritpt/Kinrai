@@ -8,6 +8,7 @@ import ConfidenceQuestion from "@/components/ConfidenceQuestion";
 import StudyMessage from "@/components/StudyMessage";
 import { rateConfidence } from "@/features/study/session";
 import { useStudySession } from "@/features/study/useStudySession";
+import StudyProgress from "@/components/StudyProgress";
 
 export default function StudyRate() {
   const router = useRouter();
@@ -27,10 +28,10 @@ export default function StudyRate() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-10">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-10 pt-2">
       <header>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">Part {session.part} of 2 done</p>
-        <h1 className="mt-1 text-3xl font-semibold">One quick question</h1>
+        <StudyProgress part={session.part} done />
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">One quick question</h1>
       </header>
       <ConfidenceQuestion
         submitLabel={session.part === 1 ? "Continue to part 2" : "Finish"}

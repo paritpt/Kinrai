@@ -22,6 +22,7 @@ export default function StudyDone() {
 
   return (
     <StudyMessage
+      emoji="🙏"
       title="All done, thank you!"
       text="If someone is running this session with you, let them know you've finished. Otherwise you can close this page."
     />

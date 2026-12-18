@@ -19,7 +19,7 @@ export default function StartStudyButton({
     <button
       type="button"
       onClick={() => router.push(startStudy(participantId, order))}
-      className="h-12 rounded-full bg-foreground font-medium text-background"
+      className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong"
     >
       Start
     </button>

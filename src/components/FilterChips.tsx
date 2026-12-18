@@ -1,7 +1,7 @@
 "use client";
 
 // A row of tappable "chips" where exactly one can be selected (like radio
-// buttons, styled as pills). Used for cuisine and budget, in both experiences.
+// buttons, styled as pills). Used for cuisine, budget and study questions.
 
 type Option = { value: string; label: string };
 
@@ -18,7 +18,7 @@ type Props = {
 export default function FilterChips({ legend, name, options, value, onChange, scroll }: Props) {
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-2 font-medium">{legend}</legend>
+      <legend className="mb-2 font-semibold">{legend}</legend>
       <div
         className={
           scroll
@@ -32,10 +32,10 @@ export default function FilterChips({ legend, name, options, value, onChange, sc
             // "relative" keeps the hidden radio input inside the chip. Without it,
             // inputs in a sideways-scrolling row stick out past the screen edge
             // and make the whole page too wide on phones.
-            className={`relative cursor-pointer rounded-full border px-4 py-2 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-foreground ${
+            className={`relative cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent has-[:focus-visible]:ring-offset-2 ${
               value === o.value
-                ? "border-foreground bg-foreground text-background"
-                : "border-zinc-300 dark:border-zinc-700"
+                ? "border-accent bg-accent text-white"
+                : "border-stone-300 bg-white text-stone-800 active:bg-stone-100"
             }`}
           >
             <input

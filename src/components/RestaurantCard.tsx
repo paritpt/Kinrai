@@ -5,6 +5,7 @@
 // Used by client screens only (it receives an onOpen function).
 
 import { Star } from "@/components/icons";
+import { emojiFor } from "@/features/restaurants/cuisineEmoji";
 import {
   formatBudget,
   formatCuisine,
@@ -27,42 +28,56 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
     <button
       type="button"
       onClick={() => onOpen(r)}
-      className="flex w-full flex-col gap-1 rounded-2xl border border-zinc-300 p-4 text-left active:bg-zinc-100 dark:border-zinc-700 dark:active:bg-zinc-900"
+      className="flex w-full gap-3 rounded-2xl bg-white p-4 text-left shadow-sm ring-1 ring-stone-200 transition active:scale-[0.99] active:bg-stone-50"
     >
-      <span className="text-lg font-semibold leading-snug">{r.name}</span>
-      <span className="text-sm text-zinc-600 dark:text-zinc-400">
-        {formatCuisine(r)} · {r.area}
-      </span>
-      <span className="flex flex-wrap items-center gap-x-3 text-sm">
-        <span className="flex items-center gap-1">
-          <Star />
-          <span className="font-medium">{formatRating(r)}</span>
-          <span className="text-zinc-600 dark:text-zinc-400">({formatReviews(r)})</span>
-        </span>
-        <span>{formatBudget(r)}</span>
+      {/* Cuisine emoji tile (stands in for a photo) */}
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-2xl"
+      >
+        {emojiFor(r.cuisine)}
       </span>
 
-      {/* Review themes at a glance */}
-      {r.details.source === "not-found" ? (
-        <span className="mt-1 text-sm text-zinc-500">Menu and reviews summary not available</span>
-      ) : (
-        <span className="mt-1 flex flex-col gap-0.5 text-sm">
-          {topGood && (
-            <span>
-              <span aria-hidden="true">👍 </span>
-              <span className="sr-only">People like: </span>
-              {topGood}
-            </span>
-          )}
-          {topWatchOut && (
-            <span className="text-zinc-700 dark:text-zinc-300">
-              <span aria-hidden="true">⚠️ </span>
-              <span className="sr-only">Watch out: </span>
-              {topWatchOut}
-            </span>
-          )}
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span className="text-base font-semibold leading-snug">{r.name}</span>
+        <span className="text-sm text-stone-600">
+          {formatCuisine(r)} · {r.area}
         </span>
-      )}
+
+        {/* Rating badge and budget pill */}
+        <span className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 ring-1 ring-amber-200">
+            <Star />
+            <span className="font-semibold">{formatRating(r)}</span>
+            <span className="text-stone-600">({formatReviews(r)})</span>
+          </span>
+          <span className="rounded-full bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
+            {formatBudget(r)}
+          </span>
+        </span>
+
+        {/* Review themes at a glance */}
+        {r.details.source === "not-found" ? (
+          <span className="text-sm text-stone-500">Menu and reviews summary not available</span>
+        ) : (
+          <span className="flex flex-col gap-1 text-sm">
+            {topGood && (
+              <span className="rounded-lg bg-emerald-50 px-2 py-1 text-emerald-900">
+                <span aria-hidden="true">👍 </span>
+                <span className="sr-only">People like: </span>
+                {topGood}
+              </span>
+            )}
+            {topWatchOut && (
+              <span className="rounded-lg bg-amber-50 px-2 py-1 text-amber-900">
+                <span aria-hidden="true">⚠️ </span>
+                <span className="sr-only">Watch out: </span>
+                {topWatchOut}
+              </span>
+            )}
+          </span>
+        )}
+      </span>
     </button>
   );
 }

@@ -11,6 +11,7 @@ import type { Experience } from "@/features/study/storage";
 import { TASK_TEXT } from "@/features/study/task";
 import { useStudySession } from "@/features/study/useStudySession";
 import { track } from "@/tracking/events";
+import StudyProgress from "@/components/StudyProgress";
 
 export default function StudyTaskBar({ experience }: { experience: Experience }) {
   const router = useRouter();
@@ -49,16 +50,14 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
   return (
     <section
       aria-label="Your task"
-      className="rounded-2xl border border-zinc-300 p-4 dark:border-zinc-700"
+      className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200"
     >
-      <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-        Part {session.part} of 2
-      </p>
-      <p className="mt-1">{TASK_TEXT}</p>
+      <StudyProgress part={session.part} />
+      <p className="mt-3">{TASK_TEXT}</p>
       <button
         type="button"
         onClick={cantFind}
-        className="mt-3 h-10 w-full rounded-full border border-zinc-400 text-sm font-medium dark:border-zinc-600"
+        className="mt-3 h-10 w-full rounded-full border border-stone-300 bg-white text-sm font-semibold text-stone-700 active:bg-stone-100"
       >
         I can&apos;t find a suitable option
       </button>

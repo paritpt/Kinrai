@@ -16,6 +16,7 @@ import {
   TASK_TEXT,
 } from "@/features/study/task";
 import { useStudySession } from "@/features/study/useStudySession";
+import StudyProgress from "@/components/StudyProgress";
 
 export default function StudyPartIntro() {
   const router = useRouter();
@@ -35,25 +36,25 @@ export default function StudyPartIntro() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-10">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-10 pt-2">
       <header>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">Part {session.part} of 2</p>
-        <h1 className="mt-1 text-3xl font-semibold">{EXPERIENCE_NAMES[experience]}</h1>
+        <StudyProgress part={session.part} />
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">{EXPERIENCE_NAMES[experience]}</h1>
       </header>
 
-      <section className="rounded-2xl border border-zinc-300 p-4 dark:border-zinc-700">
-        <h2 className="font-medium">Your task</h2>
+      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200">
+        <h2 className="font-semibold">Your task</h2>
         <p className="mt-1">{TASK_TEXT}</p>
       </section>
 
       <section>
-        <h2 className="font-medium">How it works</h2>
+        <h2 className="font-semibold">How it works</h2>
         <ul className="mt-1 list-disc pl-5">
           {EXPERIENCE_HOW_TO[experience].map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{GIVE_UP_HINT}</p>
+        <p className="mt-2 text-sm text-stone-600">{GIVE_UP_HINT}</p>
       </section>
 
       <FilterChips
@@ -68,7 +69,7 @@ export default function StudyPartIntro() {
         type="button"
         disabled={!knows}
         onClick={() => router.push(startPart(session, knows))}
-        className="h-12 rounded-full bg-foreground font-medium text-background disabled:opacity-40"
+        className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong disabled:opacity-40"
       >
         Start part {session.part}
       </button>

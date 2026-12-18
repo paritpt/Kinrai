@@ -16,13 +16,13 @@ export default function PreviewPage() {
   const [open, setOpen] = useState<Restaurant | null>(null);
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 py-8">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-10 pt-2">
       <header>
         <Link href="/" className="text-sm underline">
           ← Owner home
         </Link>
-        <h1 className="mt-2 text-3xl font-semibold">All restaurants</h1>
-        <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">All restaurants</h1>
+        <p className="mt-1 text-stone-600">
           Preview of the shared card and detail view. Tap a card to open it.
         </p>
       </header>
