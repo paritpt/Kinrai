@@ -29,9 +29,9 @@
       "proposedCuisine": [
         "Thai"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge (long-running Thai restaurant in Siam Square), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "KORATA",
@@ -49,9 +49,9 @@
       "proposedCuisine": [
         "Italian"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "Restaurant name ('Pasta'), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Kopihub Prime Ari",
@@ -69,9 +69,9 @@
       "proposedCuisine": [
         "Northern Thai"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name (khao soi is a northern Thai dish), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Fishmonger Ari",
@@ -79,9 +79,9 @@
       "proposedCuisine": [
         "Seafood"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "Restaurant name, not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Shabu Moto Ari",
@@ -89,9 +89,9 @@
       "proposedCuisine": [
         "Hot pot / Shabu"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name ('Shabu'), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Savoey @ Terminal 21 Asok",
@@ -99,9 +99,9 @@
       "proposedCuisine": [
         "Thai"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge (Thai restaurant chain, known for seafood dishes), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Breakfast Story Phrom Phong",
@@ -109,9 +109,9 @@
       "proposedCuisine": [
         "Café / Breakfast"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name, not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Kobe Tonteki Phrom Phong",
@@ -119,9 +119,9 @@
       "proposedCuisine": [
         "Japanese"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name (tonteki is a Japanese pork dish), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Elbasha Asok Branch",
@@ -129,9 +129,9 @@
       "proposedCuisine": [
         "Middle Eastern"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge and name, not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Baan Somtum Sathorn",
@@ -139,9 +139,9 @@
       "proposedCuisine": [
         "Isan (Northeastern Thai)"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name (somtum is an Isan dish), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Khao-Sō-i Soi Convent Silom",
@@ -149,9 +149,9 @@
       "proposedCuisine": [
         "Northern Thai"
       ],
-      "status": "proposed",
-      "confidence": "high",
-      "basis": "Restaurant name (khao soi), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Charoen Saeng Silom",
@@ -159,9 +159,9 @@
       "proposedCuisine": [
         "Thai-Chinese"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge (known for braised pork leg rice), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Teppen Sathorn",
@@ -169,9 +169,9 @@
       "proposedCuisine": [
         "Japanese"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge (Japanese izakaya), not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "The Island Bangkok",
@@ -189,9 +189,9 @@
       "proposedCuisine": [
         "Café / Breakfast"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge (old-style breakfast café), not checked. Could also be Thai-Chinese."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Absorn Thai Bistro (Krua Apsorn 1977)",
@@ -199,9 +199,9 @@
       "proposedCuisine": [
         "Thai"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "Restaurant name and general knowledge, not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     },
     {
       "name": "Rongros",
@@ -209,9 +209,9 @@
       "proposedCuisine": [
         "Thai"
       ],
-      "status": "proposed",
-      "confidence": "medium",
-      "basis": "General knowledge, not checked."
+      "status": "verified",
+      "confidence": "owner",
+      "basis": "Agent guess, confirmed correct by product owner on 2026-12-18."
     }
   ]
 }
