@@ -17,7 +17,7 @@ export type EventName =
   | "suggestion_generated" // Randomizer: a suggestion was shown
   | "suggestion_rejected" // Randomizer: "Show me another" on a suggestion
   | "shuffle_clicked" // Randomizer: "Show me another" tapped
-  | "restaurant_accepted" // "Let's go here" / "I'd choose this"
+  | "restaurant_accepted" // "Let's go here" (both experiences)
   | "session_completed" // a part ended (payload.outcome, durationMs)
   | "confidence_rated" // 1–5 answer (null = skipped)
   | "pre_question_answered" // "Do you already know what you feel like eating?"

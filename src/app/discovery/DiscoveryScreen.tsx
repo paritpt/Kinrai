@@ -38,7 +38,7 @@ export default function DiscoveryScreen() {
   const [cuisineId, setCuisineId] = useState("any");
   const [budgetId, setBudgetId] = useState("any");
   const [open, setOpen] = useState<Restaurant | null>(null); // restaurant in the detail view
-  const [chosen, setChosen] = useState<Restaurant | null>(null); // demo view: after "I'd choose this"
+  const [chosen, setChosen] = useState<Restaurant | null>(null); // demo view: after "Let's go here"
 
   // Turn the chip ids into the filter values the search rules need.
   const filters: DiscoveryFilters = useMemo(
@@ -98,7 +98,7 @@ export default function DiscoveryScreen() {
     setOpen(r);
   }
 
-  // "I'd choose this".
+  // "Let's go here" (same label as the Randomizer).
   function choose() {
     if (!open) return;
     track("restaurant_accepted", { experience: "discovery", restaurantId: open.id });
@@ -200,9 +200,16 @@ export default function DiscoveryScreen() {
         onClose={() => setOpen(null)}
         matchReasons={open ? discoveryMatchReasons(open, filters) : undefined}
         actions={
-          <button type="button" onClick={choose} className={primaryButton}>
-            I&apos;d choose this
-          </button>
+          // Same choose label as the Randomizer, so both experiences match.
+          // "Back to results" is Discovery's equivalent of "Show me another".
+          <>
+            <button type="button" onClick={choose} className={primaryButton}>
+              Let&apos;s go here
+            </button>
+            <button type="button" onClick={() => setOpen(null)} className={secondaryButton}>
+              Back to results
+            </button>
+          </>
         }
       />
     </div>

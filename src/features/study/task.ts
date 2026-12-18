@@ -21,7 +21,7 @@ export const EXPERIENCE_HOW_TO: Record<Experience, string[]> = {
   discovery: [
     "Search, filter and compare the list of places.",
     "Tap any place to see its details.",
-    "When you find a place you'd go to, tap “I'd choose this”.",
+    "When you find a place you'd go to, tap “Let's go here”.",
   ],
 };
 

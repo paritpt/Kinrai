@@ -5,7 +5,7 @@
 // see identical information in each (fair comparison).
 //
 // Each experience adds its own buttons through `actions`
-// (Randomizer: Accept / Shuffle; Discovery: "I'd choose this").
+// (Randomizer: "Let's go here" / "Show me another"; Discovery: "Let's go here" / "Back to results").
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Close, Star } from "@/components/icons";

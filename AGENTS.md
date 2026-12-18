@@ -184,7 +184,7 @@ Do not introduce opaque ranking or personalization in the MVP. Make the selectio
 - Display matching restaurant results.
 - Open a restaurant detail view.
 - Clear filters.
-- An "I'd choose this" action on a restaurant, so the participant can end the task and time to decision can be measured. (Confirmed 2026-12-18)
+- A "Let's go here" action on a restaurant (same label as the Randomizer; renamed from "I'd choose this" 2026-12-18), plus "Back to results" in the detail view, so the participant can end the task and time to decision can be measured. (Confirmed 2026-12-18)
 
 Search and filters must work against the local dataset; do not build decorative controls that do nothing.
 
@@ -399,7 +399,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Event collection plan: build both experiences first with `track()` logging locally. Add a minimal remote event store as the last step before user testing (see Section 8). This is a deliberate, limited scope change: a database for event logging only, not for restaurant data. The owner gives explicit approval again at that step before any backend work starts.
 - Cuisine labels (2026-12-18): Thai, Northern Thai, Isan (Northeastern Thai), Thai-Chinese, Japanese, Italian, Middle Eastern, Seafood, Hot pot / Shabu, Café / Breakfast. All 20 restaurants have owner-verified cuisine.
 - Participant link (2026-12-18): `/study?p=P03&order=AB` sets participant ID and experience order. The plain home page `/` is the owner/demo view.
-- Discovery gets an "I'd choose this" action (2026-12-18).
+- Discovery gets a choose action (2026-12-18). Both experiences use the same label, "Let's go here"; Discovery's detail view also has "Back to results", its equivalent of the Randomizer's "Show me another" (2026-12-18).
 - Decision confidence is asked after each experience on a 1–5 scale (2026-12-18), but skipped when the participant tapped "I can't find a suitable option" (2026-12-18).
 - Research design (2026-12-18): one neutral task for both experiences (not a different scenario per experience), plus the "do you already know what you feel like eating?" question before each part and interview questions about which situation each experience fits.
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
@@ -436,7 +436,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 5. ✅ Study flow: `/study?p=P03&order=AB` → welcome → `/study/part` (intro + "know what to eat?") → experience → `/study/rate` (1–5, only if a restaurant was chosen) → `/study/part` for part 2 → experience → `/study/rate` → `/study/done`. Session state in `src/features/study/storage.ts` (`partStatus`: intro / in_progress / done). Owner home at `/`. Logic in `src/features/study/`. Local `track()` in `src/tracking/events.ts`.
 6. ✅ Shared `RestaurantCard` and `RestaurantDetail` (full-screen `<dialog>`), owner preview at `/preview`.
 7. ✅ Experience A, Randomizer (`/randomizer`): cuisine + budget, random pick, "Show me another", "Let's go here", empty states. Logic in `src/features/randomizer/randomizer.ts`.
-8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "I'd choose this". Logic in `src/features/discovery/search.ts`.
+8. ✅ Experience B, Discovery (`/discovery`): search (name, cuisine, area), cuisine + budget filters, sorted by rating, "Let's go here" / "Back to results". Logic in `src/features/discovery/search.ts`.
 8b. ✅ Research improvements (2026-12-18): menu highlights and 👍/⚠️ review themes on the shared card and detail view; Randomizer "Surprise me"; intro screen per part with the "know what to eat?" question; "I can't find a suitable option" button (no rating afterwards); task without a fixed budget; new events and owner JSON download (covers most of step 9). Verified in headless Chrome at 393×852: AB choosing, BA giving up, events, page widths.
 
 **Next**
