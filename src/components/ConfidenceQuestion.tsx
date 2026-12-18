@@ -1,0 +1,71 @@
+"use client"; // runs in the browser because it reacts to taps
+
+// The 1–5 confidence question asked after each experience.
+// Used on both the handoff and done screens so it looks the same each time.
+
+import { useState } from "react";
+
+type Props = {
+  submitLabel: string; // text on the main button, e.g. "Start part 2"
+  onSubmit: (score: number | null) => void; // null means the participant skipped
+};
+
+const SCORES = [1, 2, 3, 4, 5];
+
+export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
+  const [score, setScore] = useState<number | null>(null);
+
+  return (
+    <div className="flex flex-col gap-5">
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-3 text-lg font-medium">
+          How confident are you in the choice you just made?
+        </legend>
+        {/* Five round buttons. They are real radio inputs, so screen readers
+            and keyboards work too. */}
+        <div className="flex justify-between gap-2">
+          {SCORES.map((n) => (
+            <label
+              key={n}
+              className={`flex h-12 flex-1 cursor-pointer items-center justify-center rounded-full border text-lg font-medium ${
+                score === n
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-zinc-300 dark:border-zinc-700"
+              }`}
+            >
+              <input
+                type="radio"
+                name="confidence"
+                value={n}
+                checked={score === n}
+                onChange={() => setScore(n)}
+                className="sr-only"
+              />
+              {n}
+            </label>
+          ))}
+        </div>
+        <div className="flex justify-between text-sm text-zinc-600 dark:text-zinc-400">
+          <span>1 = not at all confident</span>
+          <span>5 = very confident</span>
+        </div>
+      </fieldset>
+
+      <button
+        type="button"
+        disabled={score === null}
+        onClick={() => onSubmit(score)}
+        className="h-12 rounded-full bg-foreground font-medium text-background disabled:opacity-40"
+      >
+        {submitLabel}
+      </button>
+      <button
+        type="button"
+        onClick={() => onSubmit(null)}
+        className="text-sm text-zinc-600 underline dark:text-zinc-400"
+      >
+        Skip this question
+      </button>
+    </div>
+  );
+}
