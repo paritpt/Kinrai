@@ -418,7 +418,6 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Owner's framing (2026-12-18): A tests whether a randomizer fixes "I don't know what to eat". B tests whether one place to compare options replaces the ritual of checking and comparing Google Maps reviews.
 
 **Unknown or undecided**
-- Whether the owner approves building step 11 (plan presented 2026-12-19).
 - What data-protection requirements apply to collecting participant event data, and what participants must be told about it.
 - Whether the supplied ratings, review counts, and hours are current.
 - Google's terms and costs for storing Places data.
@@ -452,7 +451,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 10. ✅ Owner tested it themselves and with one tester (2026-12-19).
 
 **Before real testing (each needs explicit owner approval at that time)**
-11. Remote event store (Section 8). Choose the service first (Supabase is the candidate).
+11. ✅ Remote event store (2026-12-19): Supabase (Singapore, free plan). Table from `supabase/events.sql` (RLS on, server-only inserts). `/api/events` validates and saves; `track()` keeps an outbox and retries; owner demo clicks are not sent. Keys `SUPABASE_URL` / `SUPABASE_SECRET_KEY` in `.env.local` (never committed). Verified with a real P99 run: 27/27 events saved.
 12. Deploy to Vercel so participants can open the link.
 13. Test prep: participant data notice, interview guide, link list (P01 AB, P02 BA, …), full test on a real phone on mobile data.
 
@@ -462,7 +461,6 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 
 **Open decisions to settle before step 13**
 - What participants must be told about data (welcome screen text is a placeholder).
-- Which service stores events (step 11).
 - How to ask the after-test questions when nobody is there: short in-app questions at the end, a follow-up chat, or both.
 
 The product owner uses Claude Code and may also use other agents (such as Codex). `CLAUDE.md` imports this file, so every agent starts from the same shared context. Keep project context here, not in agent-specific files.
