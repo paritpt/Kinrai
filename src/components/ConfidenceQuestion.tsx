@@ -4,6 +4,7 @@
 // Used on both the handoff and done screens so it looks the same each time.
 
 import { useState } from "react";
+import { useT } from "@/i18n/LanguageProvider";
 
 type Props = {
   submitLabel: string; // text on the main button, e.g. "Start part 2"
@@ -14,12 +15,13 @@ const SCORES = [1, 2, 3, 4, 5];
 
 export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
   const [score, setScore] = useState<number | null>(null);
+  const t = useT();
 
   return (
     <div className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-3 text-lg font-medium">
-          How sure are you about the place you just picked?
+          {t.rate.question}
         </legend>
         {/* Five round buttons. They are real radio inputs, so screen readers
             and keyboards work too. */}
@@ -46,8 +48,8 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
           ))}
         </div>
         <div className="flex justify-between text-sm text-stone-600">
-          <span>1 = not sure at all</span>
-          <span>5 = 100% sure</span>
+          <span>{t.rate.low}</span>
+          <span>{t.rate.high}</span>
         </div>
       </fieldset>
 
@@ -64,7 +66,7 @@ export default function ConfidenceQuestion({ submitLabel, onSubmit }: Props) {
         onClick={() => onSubmit(null)}
         className="text-sm text-stone-600 underline underline-offset-4"
       >
-        Skip this one
+        {t.rate.skip}
       </button>
     </div>
   );

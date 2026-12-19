@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import { cookies } from "next/headers";
+import BrandHeader from "@/components/BrandHeader";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { LANG_COOKIE, parseLanguage } from "@/i18n/language";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,6 +16,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Geist has no Thai letters, so Thai text uses Noto Sans Thai (loaded the
+// same way as Geist), and looks the same on every phone.
+const notoThai = Noto_Sans_Thai({
+  variable: "--font-noto-thai",
+  subsets: ["thai"],
+});
+
 export const metadata: Metadata = {
   title: "Kinrai",
   description: "Prototype: deciding where to eat in Bangkok",
@@ -22,20 +33,20 @@ export const viewport: Viewport = {
   themeColor: "#faf7f2",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The language saved in the cookie (English if none yet).
+  const lang = parseLanguage((await cookies()).get(LANG_COOKIE)?.value);
+
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang={lang}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoThai.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Brand header on every screen. Not a link, so participants can't
-            wander off to the owner page by accident. */}
-        <header className="mx-auto flex w-full max-w-md items-baseline gap-2 px-5 pb-2 pt-5">
-          <span className="text-xl font-extrabold tracking-tight text-accent">Kinrai</span>
-          <span className="text-sm text-stone-500">กินไรดี? · the eternal question</span>
-        </header>
-        {children}
+        <LanguageProvider initial={lang}>
+          <BrandHeader />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

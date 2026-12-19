@@ -11,7 +11,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Close, Star } from "@/components/icons";
 import { emojiFor } from "@/features/restaurants/cuisineEmoji";
+import { useLanguage, useT } from "@/i18n/LanguageProvider";
 import {
+  detailLists,
   formatBudget,
   formatCuisine,
   formatRating,
@@ -68,6 +70,9 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
   // We use the browser's built-in <dialog>: it keeps keyboard focus inside the
   // panel and closes with the Escape key for free.
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const t = useT();
+  const { lang } = useLanguage();
+  const lists = restaurant ? detailLists(restaurant, lang) : null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -98,13 +103,13 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
                 {restaurant.name}
               </h2>
               <p className="mt-0.5 text-stone-600">
-                {formatCuisine(restaurant)} · {restaurant.area}
+                {formatCuisine(restaurant, t)} · {restaurant.area}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close details"
+              aria-label={t.restaurant.closeDetails}
               className="-mr-2 rounded-full bg-white p-2 shadow-sm ring-1 ring-stone-200 active:bg-stone-100"
             >
               <Close />
@@ -113,23 +118,25 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
 
           {/* The known facts */}
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 rounded-2xl bg-white p-4">
-            <dt className="text-stone-600">Rating</dt>
+            <dt className="text-stone-600">{t.restaurant.rating}</dt>
             <dd className="flex items-center gap-1">
               <Star />
               <span className="font-semibold">{formatRating(restaurant)}</span>
-              <span className="text-stone-600">({formatReviews(restaurant)})</span>
+              <span className="text-stone-600">({formatReviews(restaurant, t)})</span>
             </dd>
 
-            <dt className="text-stone-600">Budget</dt>
-            <dd>{formatBudget(restaurant)} per person</dd>
+            <dt className="text-stone-600">{t.restaurant.budget}</dt>
+            <dd>
+              {formatBudget(restaurant, t)} {t.restaurant.perPerson}
+            </dd>
 
-            <dt className="text-stone-600">Hours</dt>
+            <dt className="text-stone-600">{t.restaurant.hours}</dt>
             <dd>{restaurant.hours}</dd>
           </dl>
 
           {matchReasons && matchReasons.length > 0 && (
             <section className="rounded-2xl bg-accent-soft p-4">
-              <h3 className="font-semibold">Why it&apos;s a match</h3>
+              <h3 className="font-semibold">{t.restaurant.whyMatch}</h3>
               <ul className="mt-2 flex flex-col gap-1 pl-5 text-sm [list-style:disc]">
                 {matchReasons.map((reason) => (
                   <li key={reason}>{reason}</li>
@@ -139,18 +146,18 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           )}
 
           {/* Menu and review themes. Same layout for every restaurant. */}
-          {restaurant.details.source === "not-found" ? (
+          {restaurant.details.source === "not-found" || !lists ? (
             <p className="rounded-2xl bg-white p-4 text-sm text-stone-600">
-              Menu highlights and review summary aren&apos;t available for this restaurant.
+              {t.restaurant.notAvailableLong}
             </p>
           ) : (
             <>
-              <DetailList title="Menu highlights" items={restaurant.details.menuHighlights} />
-              <DetailList title="👍 People like" items={restaurant.details.goodThemes} tone="good" />
+              <DetailList title={t.restaurant.menuHighlights} items={lists.menuHighlights} />
+              <DetailList title={t.restaurant.peopleLike} items={lists.goodThemes} tone="good" />
               <DetailList
-                title="⚠️ Heads up"
-                items={restaurant.details.watchOuts}
-                emptyText="No common complaints found."
+                title={t.restaurant.headsUp}
+                items={lists.watchOuts}
+                emptyText={t.restaurant.noComplaints}
                 tone="warn"
               />
             </>
@@ -159,11 +166,7 @@ export default function RestaurantDetail({ restaurant, onClose, matchReasons, ac
           {/* Be honest about where the data comes from and what is missing. */}
           {/* Made-up restaurants are not labelled (owner decision): their area,
               "Mountain of Madness", already makes that clear. */}
-          <p className="text-xs text-stone-500">
-            Fine print: rating, reviews, budget and hours come from a list made for this
-            test and may be out of date. Menu and review notes are short summaries, not
-            gospel. No addresses or photos in this prototype, sorry bestie.
-          </p>
+          <p className="text-xs text-stone-500">{t.restaurant.finePrint}</p>
 
           {/* Action buttons, stuck to the bottom of the screen while scrolling */}
           {actions ? (

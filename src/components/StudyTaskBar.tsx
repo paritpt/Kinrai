@@ -8,13 +8,14 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { finishPart, isActivePart } from "@/features/study/session";
 import type { Experience } from "@/features/study/storage";
-import { TASK_TEXT } from "@/features/study/task";
 import { useStudySession } from "@/features/study/useStudySession";
 import { track } from "@/tracking/events";
+import { useT } from "@/i18n/LanguageProvider";
 import StudyProgress from "@/components/StudyProgress";
 
 export default function StudyTaskBar({ experience }: { experience: Experience }) {
   const router = useRouter();
+  const t = useT();
   const session = useStudySession();
   const active = !!session && isActivePart(session, experience);
   const part = session?.part ?? null;
@@ -49,17 +50,17 @@ export default function StudyTaskBar({ experience }: { experience: Experience })
 
   return (
     <section
-      aria-label="Your task"
+      aria-label={t.task.ariaLabel}
       className="rounded-2xl bg-white p-4"
     >
       <StudyProgress part={session.part} />
-      <p className="mt-3">{TASK_TEXT}</p>
+      <p className="mt-3">{t.task.text}</p>
       <button
         type="button"
         onClick={cantFind}
         className="mt-3 h-10 w-full rounded-full border border-stone-300 bg-white text-sm font-semibold text-stone-700 active:bg-stone-100"
       >
-        Nothing works for me, I give up 🏳️
+        {t.task.giveUp}
       </button>
     </section>
   );

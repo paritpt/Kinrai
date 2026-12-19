@@ -6,6 +6,7 @@
 // 3. "Nah, next one" removes it from the pool and picks again.
 // 4. When the pool is empty, say so.
 
+import type { Strings } from "@/i18n/strings";
 import { fitsBudget } from "@/features/restaurants/budget";
 import type { CuisineLabel, Restaurant } from "@/types/restaurant";
 
@@ -35,15 +36,13 @@ export function pickOne(
 }
 
 // "Why it matches": built ONLY from what the person actually chose.
-export function matchReasons(r: Restaurant, choices: RandomizerChoices): string[] {
+export function matchReasons(r: Restaurant, choices: RandomizerChoices, t: Strings): string[] {
   const reasons: string[] = [];
   if (choices.cuisine !== "any" && r.cuisine.includes(choices.cuisine)) {
-    reasons.push(`${choices.cuisine}, as you chose`);
+    reasons.push(t.reasons.cuisine(t.cuisines[choices.cuisine]));
   }
   if (choices.budgetMax !== null && fitsBudget(r, choices.budgetMax)) {
-    reasons.push(
-      `Meals start within your budget (up to ฿${choices.budgetMax.toLocaleString("en-US")})`,
-    );
+    reasons.push(t.reasons.budget(choices.budgetMax));
   }
   return reasons;
 }

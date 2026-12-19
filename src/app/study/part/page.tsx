@@ -8,13 +8,7 @@ import { useRouter } from "next/navigation";
 import FilterChips from "@/components/FilterChips";
 import StudyMessage from "@/components/StudyMessage";
 import { currentExperience, startPart } from "@/features/study/session";
-import {
-  EXPERIENCE_HOW_TO,
-  EXPERIENCE_NAMES,
-  GIVE_UP_HINT,
-  KNOWS_OPTIONS,
-  TASK_TEXT,
-} from "@/features/study/task";
+import { useT } from "@/i18n/LanguageProvider";
 import { useStudySession } from "@/features/study/useStudySession";
 import StudyProgress from "@/components/StudyProgress";
 
@@ -22,15 +16,16 @@ export default function StudyPartIntro() {
   const router = useRouter();
   const session = useStudySession();
   const [knows, setKnows] = useState("");
+  const t = useT();
 
-  if (session === undefined) return <StudyMessage title="Loading…" />;
+  if (session === undefined) return <StudyMessage title={t.common.loading} />;
 
   const experience = currentExperience(session);
   if (!session || session.partStatus !== "intro" || !experience) {
     return (
       <StudyMessage
-        title="Nothing to continue here"
-        text="Please open the link you were given to start the test."
+        title={t.common.nothingTitle}
+        text={t.common.nothingText}
       />
     );
   }
@@ -39,28 +34,28 @@ export default function StudyPartIntro() {
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-5 pb-10 pt-2">
       <header>
         <StudyProgress part={session.part} />
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">{EXPERIENCE_NAMES[experience]}</h1>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">{t.experienceNames[experience]}</h1>
       </header>
 
       <section className="rounded-2xl bg-white p-4">
-        <h2 className="font-semibold">Your mission</h2>
-        <p className="mt-1">{TASK_TEXT}</p>
+        <h2 className="font-semibold">{t.intro.mission}</h2>
+        <p className="mt-1">{t.task.text}</p>
       </section>
 
       <section>
-        <h2 className="font-semibold">How this works</h2>
+        <h2 className="font-semibold">{t.intro.howTitle}</h2>
         <ul className="mt-1 list-disc pl-5">
-          {EXPERIENCE_HOW_TO[experience].map((line) => (
+          {t.intro.howTo[experience].map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <p className="mt-2 text-sm text-stone-600">{GIVE_UP_HINT}</p>
+        <p className="mt-2 text-sm text-stone-600">{t.intro.giveUpHint}</p>
       </section>
 
       <FilterChips
-        legend="Be honest: right now, do you already know what you're craving?"
+        legend={t.intro.knowsQuestion}
         name="knows"
-        options={KNOWS_OPTIONS}
+        options={t.intro.knowsOptions}
         value={knows}
         onChange={setKnows}
       />
@@ -71,7 +66,7 @@ export default function StudyPartIntro() {
         onClick={() => router.push(startPart(session, knows))}
         className="flex h-12 items-center justify-center rounded-full bg-accent px-5 font-semibold text-white shadow-sm active:bg-accent-strong disabled:opacity-40"
       >
-        Start part {session.part} 🚀
+        {t.intro.startPart(session.part)}
       </button>
     </main>
   );

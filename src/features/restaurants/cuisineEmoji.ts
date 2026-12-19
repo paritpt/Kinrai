@@ -1,6 +1,7 @@
 // One emoji per cuisine label, used on filter chips and restaurant cards.
 // We have no real photos, so emoji add some life without inventing images.
 
+import type { Strings } from "@/i18n/strings";
 import type { CuisineLabel } from "@/types/restaurant";
 
 export const CUISINE_EMOJI: Record<CuisineLabel, string> = {
@@ -22,9 +23,11 @@ export function emojiFor(cuisine: CuisineLabel[]): string {
 }
 
 // Chip options for a cuisine filter: "Any" plus every label with its emoji.
-export function cuisineChipOptions(labels: readonly CuisineLabel[]) {
+// The VALUE stays the English label (that's what is filtered and recorded);
+// only the text on the chip is translated.
+export function cuisineChipOptions(labels: readonly CuisineLabel[], t: Strings) {
   return [
-    { value: "any", label: "Any" },
-    ...labels.map((c) => ({ value: c, label: `${CUISINE_EMOJI[c]} ${c}` })),
+    { value: "any", label: t.filters.anyCuisine },
+    ...labels.map((c) => ({ value: c, label: `${CUISINE_EMOJI[c]} ${t.cuisines[c]}` })),
   ];
 }

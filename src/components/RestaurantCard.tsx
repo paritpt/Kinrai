@@ -1,12 +1,17 @@
+"use client";
+
 // A compact restaurant summary for lists (Discovery results) and for the
 // Randomizer's suggestion. Tapping it opens the full detail view.
 // It shows the top "people like" and "watch out" theme, so people can compare
 // places without opening each one (the core idea being tested in Discovery).
 // Used by client screens only (it receives an onOpen function).
 
+
 import { Star } from "@/components/icons";
 import { emojiFor } from "@/features/restaurants/cuisineEmoji";
+import { useLanguage, useT } from "@/i18n/LanguageProvider";
 import {
+  detailLists,
   formatBudget,
   formatCuisine,
   formatRating,
@@ -20,8 +25,11 @@ type Props = {
 };
 
 export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
-  const topGood = r.details.goodThemes[0];
-  const topWatchOut = r.details.watchOuts[0];
+  const t = useT();
+  const { lang } = useLanguage();
+  const lists = detailLists(r, lang);
+  const topGood = lists.goodThemes[0];
+  const topWatchOut = lists.watchOuts[0];
 
   return (
     // The whole card is one button, so it is easy to tap and works with keyboards.
@@ -41,7 +49,7 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="text-base font-semibold leading-snug">{r.name}</span>
         <span className="text-sm text-stone-600">
-          {formatCuisine(r)} · {r.area}
+          {formatCuisine(r, t)} · {r.area}
         </span>
 
         {/* Rating badge and budget pill */}
@@ -49,29 +57,29 @@ export default function RestaurantCard({ restaurant: r, onOpen }: Props) {
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5">
             <Star />
             <span className="font-semibold">{formatRating(r)}</span>
-            <span className="text-stone-600">({formatReviews(r)})</span>
+            <span className="text-stone-600">({formatReviews(r, t)})</span>
           </span>
           <span className="rounded-full bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
-            {formatBudget(r)}
+            {formatBudget(r, t)}
           </span>
         </span>
 
         {/* Review themes at a glance */}
         {r.details.source === "not-found" ? (
-          <span className="text-sm text-stone-500">Menu and reviews summary not available</span>
+          <span className="text-sm text-stone-500">{t.restaurant.notAvailableShort}</span>
         ) : (
           <span className="flex flex-col gap-1 text-sm">
             {topGood && (
               <span className="rounded-lg bg-emerald-50 px-2 py-1 text-emerald-900">
                 <span aria-hidden="true">👍 </span>
-                <span className="sr-only">People like: </span>
+                <span className="sr-only">{t.restaurant.srPeopleLike}</span>
                 {topGood}
               </span>
             )}
             {topWatchOut && (
               <span className="rounded-lg bg-amber-50 px-2 py-1 text-amber-900">
                 <span aria-hidden="true">⚠️ </span>
-                <span className="sr-only">Heads up: </span>
+                <span className="sr-only">{t.restaurant.srHeadsUp}</span>
                 {topWatchOut}
               </span>
             )}

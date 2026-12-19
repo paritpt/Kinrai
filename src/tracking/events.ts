@@ -4,6 +4,7 @@
 // file changes so events are also sent to the server.
 
 import { readStudySession } from "@/features/study/storage";
+import { readLanguageCookie } from "@/i18n/language";
 
 // The allowed event names (AGENTS.md section 8). Using a fixed list means
 // a typo like "sesion_started" is caught before the app runs.
@@ -23,7 +24,8 @@ export type EventName =
   | "pre_question_answered" // "Do you already know what you feel like eating?"
   | "no_suitable_option" // participant tapped "Nothing works for me, I give up"
   | "experience_left" // the page was hidden mid-part (switched app, locked phone, closed tab)
-  | "experience_returned"; // the page became visible again after experience_left
+  | "experience_returned" // the page became visible again after experience_left
+  | "language_selected"; // participant picked English or Thai at the start
 
 export type TrackedEvent = {
   name: EventName;
@@ -32,6 +34,7 @@ export type TrackedEvent = {
   sessionId: string | null;
   experience: string | null; // "randomizer" / "discovery", added automatically
   part: number | null; // 1 or 2 during a test, otherwise null
+  language: "en" | "th"; // the language the app was showing
   clientTimestamp: string; // when it happened, by the phone's clock (ISO format)
 };
 
@@ -51,6 +54,7 @@ export function track(name: EventName, payload: Record<string, unknown> = {}): v
     // Prefer what the screen said; otherwise nothing (we don't guess).
     experience: typeof payload.experience === "string" ? payload.experience : null,
     part: inTest ? session.part : null,
+    language: readLanguageCookie(),
     clientTimestamp: new Date().toISOString(),
   };
 

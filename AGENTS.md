@@ -234,6 +234,7 @@ Potential events:
 - `confidence_rated` — experience and score (1–5), asked after each experience where a restaurant was chosen
 - `pre_question_answered` — answer to "do you already know what you feel like eating?" (yes / kind_of / no), before each part
 - `no_suitable_option` — participant tapped "I can't find a suitable option" (the part then ends with outcome `no_suitable_option`)
+- `language_selected` — participant chose English or Thai at the start (every event also carries a top-level `language`: en / th)
 - `experience_left` / `experience_returned` — the page was hidden / shown again mid-part (switched app, locked phone, closed tab), with ms into the part
 
 Implemented (2026-12-18) in `src/tracking/events.ts`. Every event carries `participantId`, `sessionId`, `experience`, `part` and `clientTimestamp` at the top level, plus a payload. `filter_applied` has `action: applied | removed`. `preferences_selected` has `mode: chosen | surprise`. `session_completed` has `outcome: accepted | no_suitable_option` and `durationMs`. The owner page (`/`) shows the event count on this device, with Download JSON and Clear buttons.
@@ -268,7 +269,7 @@ Initial qualitative test concept:
 - Participants use their own phones (confirmed). The prototype must therefore be reachable by a link and work in typical phone browsers. Whether sessions are in person or remote/unmoderated is not yet decided.
 - Each session needs a participant ID and an experience order (A→B or B→A). Confirmed: the moderator sets both through a link such as `/study?p=P03&order=AB` (`p` is P01–P99; `order` is AB or BA).
 - Recruit people who regularly decide where to eat or order meals and sometimes have difficulty choosing.
-- Task (confirmed 2026-12-18, same for both experiences): "It's lunchtime and you haven't decided where to eat. Find a place you'd actually go to today. You can get to any of the areas shown." No fixed budget, so participants use their own real budget. Text lives in `src/features/study/task.ts`.
+- Task (confirmed 2026-12-18, same for both experiences): "It's lunchtime and you haven't decided where to eat. Find a place you'd actually go to today. You can get to any of the areas shown." No fixed budget, so participants use their own real budget. Text lives in `src/i18n/strings.ts` (English and Thai).
 - Before each part, participants answer "Right now, do you already know what you feel like eating?" (Yes / Kind of / No idea), so results can be read by situation (undecided vs. already knows) without changing the task.
 - Counterbalance the order: approximately half use A then B, and half B then A.
 - Ask about the participant's last real meal decision, what they did first, what sources they used, what made the decision difficult, and what criteria mattered.
@@ -404,6 +405,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Research design (2026-12-18): one neutral task for both experiences (not a different scenario per experience), plus the "do you already know what you feel like eating?" question before each part and interview questions about which situation each experience fits.
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 - Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
+- English and Thai (2026-12-19): the participant chooses the language on the first screen of the study link. All app text, cuisine labels, menu highlights and review themes are translated; restaurant and area names stay as they are. Recorded values stay in English. Thai is an agent translation the owner reviews. Owner page has an EN | TH demo switch.
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
 - Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). No rating filter: Discovery filters are cuisine and budget only, the same choices as the Randomizer.
 
@@ -440,6 +442,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 8b. ✅ Research improvements (2026-12-18): menu highlights and 👍/⚠️ review themes on the shared card and detail view; Randomizer "Surprise me"; intro screen per part with the "know what to eat?" question; "I can't find a suitable option" button (no rating afterwards); task without a fixed budget; new events and owner JSON download (covers most of step 9). Verified in headless Chrome at 393×852: AB choosing, BA giving up, events, page widths.
 8c. ✅ Visual refresh (2026-12-18): "Kinrai · กินไรดี?" header, warm background, chili-orange accent, cuisine emoji (chips and card tile, no photos), rating and budget pills, green/amber theme boxes, detail buttons fixed at the bottom, "Part 1 of 2" progress bar. Shared styles in `src/components/ui.ts`, emoji in `src/features/restaurants/cuisineEmoji.ts`. Always light mode. Both experiences get the same polish; no dice animation, so A doesn't look more exciting than B.
 8d. ✅ Playful wording (owner request 2026-12-18): Gen Z / silly tone, applied equally to both experiences, but the meaning of the task, the know-what-to-eat question and the 1–5 question is unchanged. Renamed buttons: "Show me another" → "Nah, next one"; "Back to results" → "Nah, back to the list"; "I can't find a suitable option" → "Nothing works for me, I give up 🏳️"; "Let's go here" unchanged. Watch-outs are titled "⚠️ Heads up" (not "red flags", to avoid making minor complaints sound worse). Event names and saved values are unchanged. Info boxes have no outline; only restaurant cards and buttons do.
+8e. ✅ English / Thai (2026-12-19): language chosen first on `/study`, saved in a `kinrai-lang` cookie so pages arrive in the right language. Text in `src/i18n/strings.ts`, Thai menus/themes in `src/data/restaurant-details.th.json` (checked: same number of lines as the English), Noto Sans Thai font, Thai search terms (e.g. อาหารเหนือ) work. Events carry `language`. Thai wording awaits owner review.
 
 **Next**
 9. Event tracking review: check every P0 event fires with consistent payloads; add an owner button to download events as JSON.

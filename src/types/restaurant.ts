@@ -61,6 +61,9 @@ export type Restaurant = {
   cuisineStatus: "verified";
   isMock?: boolean; // true = made-up restaurant for the prototype, not a real place
   details: RestaurantDetails; // menu and review themes (from restaurant-details.json)
+  // The same lists translated to Thai (restaurant-details.th.json), or null
+  // when there is nothing to translate ("not-found" places).
+  detailsTh: Pick<RestaurantDetails, "menuHighlights" | "goodThemes" | "watchOuts"> | null;
   // Unknown details (address, coordinates, menu, images) are deliberately
   // not included until they are supplied or verified.
 };

@@ -14,7 +14,8 @@ import {
   findRestaurants,
   type DiscoveryFilters,
 } from "@/features/discovery/search";
-import { BUDGET_OPTIONS } from "@/features/restaurants/budget";
+import { BUDGET_OPTIONS, budgetChipOptions } from "@/features/restaurants/budget";
+import { useT } from "@/i18n/LanguageProvider";
 import { finishPart, isActivePart } from "@/features/study/session";
 import { useStudySession } from "@/features/study/useStudySession";
 import { track } from "@/tracking/events";
@@ -23,14 +24,13 @@ import { Search } from "@/components/icons";
 import { ui } from "@/components/ui";
 import { cuisineChipOptions } from "@/features/restaurants/cuisineEmoji";
 
-const CUISINE_OPTIONS = cuisineChipOptions(CUISINE_LABELS);
-const BUDGET_CHIP_OPTIONS = BUDGET_OPTIONS.map((b) => ({ value: b.id, label: b.label }));
 
 const primaryButton = ui.primaryButton;
 const secondaryButton = ui.secondaryButton;
 
 export default function DiscoveryScreen() {
   const router = useRouter();
+  const t = useT();
   const session = useStudySession();
   const inTest = isActivePart(session, "discovery");
 
@@ -116,9 +116,9 @@ export default function DiscoveryScreen() {
     return (
       <div className={`${ui.panel} flex flex-col gap-4 text-center`}>
         <span aria-hidden="true" className="text-5xl">🎉</span>
-        <h2 className="text-2xl font-bold">Enjoy your meal at {chosen.name}! 🍽️</h2>
+        <h2 className="text-2xl font-bold">{t.randomizer.enjoy(chosen.name)}</h2>
         <button type="button" onClick={() => setChosen(null)} className={secondaryButton}>
-          Back to the list
+          {t.discovery.backToListDemo}
         </button>
       </div>
     );
@@ -135,7 +135,7 @@ export default function DiscoveryScreen() {
         }}
       >
         <label htmlFor="discovery-search" className="sr-only">
-          Search
+          {t.discovery.searchLabel}
         </label>
         <div className="relative">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
@@ -146,7 +146,7 @@ export default function DiscoveryScreen() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search name, cuisine or area"
+            placeholder={t.discovery.searchPlaceholder}
             autoComplete="off"
             className="h-12 w-full rounded-full bg-white pl-11 pr-5 shadow-sm ring-1 ring-stone-200 outline-none placeholder:text-stone-400 focus:ring-2 focus:ring-accent"
           />
@@ -154,17 +154,17 @@ export default function DiscoveryScreen() {
       </form>
 
       <FilterChips
-        legend="What are you craving?"
+        legend={t.filters.cuisineLegend}
         name="cuisine"
-        options={CUISINE_OPTIONS}
+        options={cuisineChipOptions(CUISINE_LABELS, t)}
         value={cuisineId}
         onChange={(v) => changeFilter("cuisine", v, setCuisineId)}
         scroll
       />
       <FilterChips
-        legend="How much are you spending? (per person)"
+        legend={t.filters.budgetLegend}
         name="budget"
-        options={BUDGET_CHIP_OPTIONS}
+        options={budgetChipOptions(t)}
         value={budgetId}
         onChange={(v) => changeFilter("budget", v, setBudgetId)}
         scroll
@@ -173,22 +173,22 @@ export default function DiscoveryScreen() {
       <div className="flex items-baseline justify-between">
         {/* aria-live: screen readers announce the new count when it changes */}
         <p aria-live="polite" className="font-semibold">
-          {results.length} {results.length === 1 ? "place" : "places"}
-          <span className="font-normal text-stone-500"> · sorted by rating</span>
+          {t.discovery.count(results.length)}
+          <span className="font-normal text-stone-500">{t.discovery.sorted}</span>
         </p>
         {anyFilterOn && (
           <button type="button" onClick={clearAll} className="text-sm font-medium text-accent underline underline-offset-4">
-            Clear filters
+            {t.discovery.clearFilters}
           </button>
         )}
       </div>
 
       {results.length === 0 ? (
         <div className={`${ui.panel} flex flex-col gap-3`}>
-          <p className="text-lg font-bold">Nothing matches 😭</p>
-          <p className="text-sm text-stone-600">Try fewer filters or a different search.</p>
+          <p className="text-lg font-bold">{t.discovery.noMatchTitle}</p>
+          <p className="text-sm text-stone-600">{t.discovery.noMatchText}</p>
           <button type="button" onClick={clearAll} className={secondaryButton}>
-            Clear filters
+            {t.discovery.clearFilters}
           </button>
         </div>
       ) : (
@@ -204,16 +204,16 @@ export default function DiscoveryScreen() {
       <RestaurantDetail
         restaurant={open}
         onClose={() => setOpen(null)}
-        matchReasons={open ? discoveryMatchReasons(open, filters) : undefined}
+        matchReasons={open ? discoveryMatchReasons(open, filters, t) : undefined}
         actions={
           // Same choose label as the Randomizer, so both experiences match.
           // "Nah, back to the list" is Discovery's equivalent of "Nah, next one".
           <>
             <button type="button" onClick={choose} className={primaryButton}>
-              Let&apos;s go here
+              {t.discovery.letsGo}
             </button>
             <button type="button" onClick={() => setOpen(null)} className={secondaryButton}>
-              Nah, back to the list
+              {t.discovery.backToList}
             </button>
           </>
         }

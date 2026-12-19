@@ -5,6 +5,7 @@
 import rawRestaurants from "./restaurants.json"; // the 20 real, owner-supplied restaurants
 import rawMockRestaurants from "./mock-restaurants.json"; // made-up ones (isMock: true)
 import rawDetails from "./restaurant-details.json"; // menus and review themes, by id
+import rawDetailsTh from "./restaurant-details.th.json"; // the same, translated to Thai
 import {
   AREAS,
   CUISINE_LABELS,
@@ -33,6 +34,26 @@ function detailsFor(id: string, isMock: boolean): RestaurantDetails {
   };
 }
 
+// The Thai translation of one restaurant's lists. It must say the same thing
+// as the English: same number of lines in each list (checked here), so a
+// translation can't quietly add or drop a claim.
+type ThaiLists = Pick<RestaurantDetails, "menuHighlights" | "goodThemes" | "watchOuts">;
+const detailsThById = rawDetailsTh.details as Record<string, ThaiLists>;
+function detailsThFor(id: string, en: RestaurantDetails): ThaiLists | null {
+  const th = detailsThById[id];
+  if (en.source === "not-found") {
+    if (th) throw new Error(`restaurant-details.th.json: "${id}" has no English summary to translate`);
+    return null;
+  }
+  if (!th) throw new Error(`restaurant-details.th.json: no Thai entry for "${id}"`);
+  for (const key of ["menuHighlights", "goodThemes", "watchOuts"] as const) {
+    if (th[key].length !== en[key].length) {
+      throw new Error(`restaurant-details.th.json: "${id}" ${key} has ${th[key].length} lines, English has ${en[key].length}`);
+    }
+  }
+  return th;
+}
+
 // Check one record has every field with a sensible value.
 // Like running a SQL CHECK on each row: if something is wrong (a typo in an
 // area name, a missing rating), we stop with a clear message instead of
@@ -55,7 +76,8 @@ function checkRestaurant(r: (typeof rawRestaurants)[number] & { isMock?: boolean
       problem(`has unknown cuisine "${c}"`);
     }
   }
-  return { ...r, details: detailsFor(r.id, Boolean(r.isMock)) } as Restaurant;
+  const details = detailsFor(r.id, Boolean(r.isMock));
+  return { ...r, details, detailsTh: detailsThFor(r.id, details) } as Restaurant;
 }
 
 // Run the check once, when the app loads. Real restaurants first, then made-up ones.
@@ -69,6 +91,9 @@ if (ids.size !== restaurants.length) {
 // And that the details file has no entries for restaurants that don't exist.
 for (const id of Object.keys(detailsById)) {
   if (!ids.has(id)) throw new Error(`restaurant-details.json: unknown id "${id}"`);
+}
+for (const id of Object.keys(detailsThById)) {
+  if (!ids.has(id)) throw new Error(`restaurant-details.th.json: unknown id "${id}"`);
 }
 
 // Returns all restaurants. Callers do their own filtering.

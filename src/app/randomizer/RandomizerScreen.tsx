@@ -17,16 +17,15 @@ import {
   pickOne,
   type RandomizerChoices,
 } from "@/features/randomizer/randomizer";
-import { BUDGET_OPTIONS } from "@/features/restaurants/budget";
+import { BUDGET_OPTIONS, budgetChipOptions } from "@/features/restaurants/budget";
 import { cuisineChipOptions } from "@/features/restaurants/cuisineEmoji";
 import { finishPart, isActivePart } from "@/features/study/session";
 import { useStudySession } from "@/features/study/useStudySession";
 import { track } from "@/tracking/events";
 import { ui } from "@/components/ui";
+import { useT } from "@/i18n/LanguageProvider";
 import { CUISINE_LABELS, type CuisineLabel, type Restaurant } from "@/types/restaurant";
 
-const CUISINE_OPTIONS = cuisineChipOptions(CUISINE_LABELS);
-const BUDGET_CHIP_OPTIONS = BUDGET_OPTIONS.map((b) => ({ value: b.id, label: b.label }));
 
 function budgetMaxFor(id: string): number | null {
   return BUDGET_OPTIONS.find((b) => b.id === id)?.max ?? null;
@@ -37,6 +36,7 @@ const secondaryButton = ui.secondaryButton;
 
 export default function RandomizerScreen() {
   const router = useRouter();
+  const t = useT();
   const session = useStudySession();
   const inTest = isActivePart(session, "randomizer");
 
@@ -133,37 +133,36 @@ export default function RandomizerScreen() {
     return (
       <div className="flex flex-col gap-6">
         <p className={ui.muted}>
-          Tell us what you&apos;re craving and we&apos;ll pick for you. Or let the dice
-          decide, no pressure.
+          {t.randomizer.intro}
         </p>
         <button
           type="button"
           onClick={() => suggest("surprise")}
           className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-accent-soft font-semibold text-accent-strong ring-1 ring-orange-200 active:bg-orange-100"
         >
-          <span aria-hidden="true" className="text-xl">🎲</span> Surprise me (YOLO)
+          <span aria-hidden="true" className="text-xl">🎲</span> {t.randomizer.surprise}
         </button>
         <div className="flex items-center gap-3 text-sm text-stone-500" aria-hidden="true">
           <span className="h-px flex-1 bg-stone-200" />
-          or pick yourself
+          {t.randomizer.orPick}
           <span className="h-px flex-1 bg-stone-200" />
         </div>
         <FilterChips
-          legend="What are you craving?"
+          legend={t.filters.cuisineLegend}
           name="cuisine"
-          options={CUISINE_OPTIONS}
+          options={cuisineChipOptions(CUISINE_LABELS, t)}
           value={cuisineId}
           onChange={setCuisineId}
         />
         <FilterChips
-          legend="How much are you spending? (per person)"
+          legend={t.filters.budgetLegend}
           name="budget"
-          options={BUDGET_CHIP_OPTIONS}
+          options={budgetChipOptions(t)}
           value={budgetId}
           onChange={setBudgetId}
         />
         <button type="button" onClick={() => suggest("chosen")} className={primaryButton}>
-          Find me food
+          {t.randomizer.findFood}
         </button>
       </div>
     );
@@ -173,9 +172,9 @@ export default function RandomizerScreen() {
     return (
       <div className={`${ui.panel} flex flex-col gap-4 text-center`}>
         <span aria-hidden="true" className="text-5xl">🎉</span>
-        <h2 className="text-2xl font-bold">Enjoy your meal at {current.name}! 🍽️</h2>
+        <h2 className="text-2xl font-bold">{t.randomizer.enjoy(current.name)}</h2>
         <button type="button" onClick={() => setStage("choose")} className={secondaryButton}>
-          Start again
+          {t.randomizer.startAgain}
         </button>
       </div>
     );
@@ -184,15 +183,15 @@ export default function RandomizerScreen() {
   // stage === "suggest"
   const changeChoices = (
     <button type="button" onClick={() => setStage("choose")} className={secondaryButton}>
-      Change my picks
+      {t.randomizer.changePicks}
     </button>
   );
 
   if (totalMatches === 0) {
     return (
       <div className={`${ui.panel} flex flex-col gap-3`}>
-        <h2 className="text-xl font-bold">Nothing matches 😭</h2>
-        <p className={ui.muted}>Try a different cuisine or budget.</p>
+        <h2 className="text-xl font-bold">{t.randomizer.noMatchTitle}</h2>
+        <p className={ui.muted}>{t.randomizer.noMatchText}</p>
         {changeChoices}
       </div>
     );
@@ -202,34 +201,34 @@ export default function RandomizerScreen() {
     return (
       <div className={`${ui.panel} flex flex-col gap-3`}>
         <h2 className="text-xl font-bold">
-          You&apos;ve seen all {totalMatches} {totalMatches === 1 ? "match" : "matches"}. Picky much? 😅
+          {t.randomizer.seenAllTitle(totalMatches)}
         </h2>
         <p className={ui.muted}>
-          Run it back to see them again, or change your picks.
+          {t.randomizer.seenAllText}
         </p>
         <button type="button" onClick={() => suggest(lastMode)} className={primaryButton}>
-          Run it back 🔁
+          {t.randomizer.runItBack}
         </button>
         {changeChoices}
       </div>
     );
   }
 
-  const reasons = choices ? matchReasons(current, choices) : [];
+  const reasons = choices ? matchReasons(current, choices, t) : [];
   const actionButtons = (
     <>
       <button type="button" onClick={accept} className={primaryButton}>
-        Let&apos;s go here
+        {t.randomizer.letsGo}
       </button>
       <button type="button" onClick={shuffle} className={secondaryButton}>
-        Nah, next one
+        {t.randomizer.nextOne}
       </button>
     </>
   );
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-xl font-bold">How about this one? 👀</h2>
+      <h2 className="text-xl font-bold">{t.randomizer.howAbout}</h2>
       <RestaurantCard restaurant={current} onOpen={openDetail} />
       {reasons.length > 0 && (
         <ul className="flex flex-col gap-1 pl-5 text-sm text-stone-600 [list-style:disc]">
@@ -238,14 +237,14 @@ export default function RandomizerScreen() {
           ))}
         </ul>
       )}
-      <p className="text-center text-sm text-stone-500">Tap the card for the full details</p>
+      <p className="text-center text-sm text-stone-500">{t.randomizer.tapCard}</p>
       {actionButtons}
       <button
         type="button"
         onClick={() => setStage("choose")}
         className="text-sm font-medium text-stone-600 underline underline-offset-4"
       >
-        Change my picks
+        {t.randomizer.changePicks}
       </button>
 
       <RestaurantDetail

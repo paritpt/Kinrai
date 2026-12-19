@@ -5,17 +5,19 @@
 
 import StudyMessage from "@/components/StudyMessage";
 import { useStudySession } from "@/features/study/useStudySession";
+import { useT } from "@/i18n/LanguageProvider";
 
 export default function StudyDone() {
   const session = useStudySession();
+  const t = useT();
 
-  if (session === undefined) return <StudyMessage title="Loading…" />;
+  if (session === undefined) return <StudyMessage title={t.common.loading} />;
 
   if (!session?.finished) {
     return (
       <StudyMessage
-        title="Nothing to continue here"
-        text="Please open the link you were given to start the test."
+        title={t.common.nothingTitle}
+        text={t.common.nothingText}
       />
     );
   }
@@ -23,8 +25,8 @@ export default function StudyDone() {
   return (
     <StudyMessage
       emoji="🙏"
-      title="That's a wrap, you ate! 🙏"
-      text="Thank you, you're all done. If someone is running this session with you, tell them you've finished. Otherwise you can close this page."
+      title={t.done.title}
+      text={t.done.text}
     />
   );
 }

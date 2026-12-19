@@ -62,8 +62,9 @@ function makeSessionId(): string {
   return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
 }
 
-// Welcome screen "Start": create the session. Returns the next page (part 1 intro).
-export function startStudy(participantId: string, order: ExperienceOrder): string {
+// Welcome screen "Start": create the session and record the chosen language.
+// Returns the next page (part 1 intro).
+export function startStudy(participantId: string, order: ExperienceOrder, language: "en" | "th"): string {
   saveStudySession({
     participantId,
     order,
@@ -74,6 +75,7 @@ export function startStudy(participantId: string, order: ExperienceOrder): strin
     lastOutcome: null,
     finished: false,
   });
+  track("language_selected", { language });
   return "/study/part";
 }
 

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import EventsExport from "@/components/EventsExport";
+import LanguageSwitch from "@/components/LanguageSwitch";
 
 export default function OwnerHome() {
   return (
@@ -13,6 +14,12 @@ export default function OwnerHome() {
           Owner and demo view. Try either experience without the test steps.
         </p>
       </header>
+
+      {/* Language for the demo views below (participants choose their own). */}
+      <section className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium text-stone-600">Demo language</span>
+        <LanguageSwitch />
+      </section>
 
       <nav className="flex flex-col gap-3">
         <Link
