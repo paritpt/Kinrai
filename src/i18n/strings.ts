@@ -6,7 +6,7 @@
 // - Same playful tone in both experiences, and in both languages.
 // - Only the words change. Saved data stays in English (e.g. a cuisine filter
 //   is recorded as "Northern Thai" in either language).
-// - The Thai is an agent translation, to be reviewed by the owner.
+// - The Thai was translated by the agent; key lines reviewed and edited by the owner (2026-12-19).
 
 import type { CuisineLabel } from "@/types/restaurant";
 import type { Experience } from "@/features/study/storage";
@@ -185,7 +185,7 @@ const th: Strings = {
   },
   experienceNames: { randomizer: "สุ่มร้าน", discovery: "ค้นหาร้าน" },
   task: {
-    text: "ถึงเวลากินข้าวเที่ยงแล้ว แต่ยังคิดไม่ออกว่าจะกินที่ไหน (เหมือนเดิม) หาร้านที่คุณจะไปกินจริงๆ วันนี้ ทุกย่านที่แสดงไปได้หมด ไม่ต้องห่วงเรื่องการเดินทาง",
+    text: "หิวแล้วแต่ยังคิดไม่ออกว่าจะกินที่ไหน (ชีวิตก็แบบนี้แหละ) หาร้านที่คุณจะไปกินจริงๆตอนนี้ ทุกร้านที่แสดงไปได้หมด ไม่ต้องห่วงเรื่องการเดินทาง",
     ariaLabel: "ภารกิจของคุณ",
     giveUp: "ไม่มีร้านที่ใช่ ยอมแพ้ 🏳️",
   },
@@ -208,8 +208,8 @@ const th: Strings = {
     knowsQuestion: "ตอบตรงๆ: ตอนนี้รู้หรือยังว่าอยากกินอะไร?",
     knowsOptions: [
       { value: "yes", label: "รู้แล้ว" },
-      { value: "kind_of", label: "ประมาณนึง" },
-      { value: "no", label: "ไม่รู้เลย 🫠" },
+      { value: "kind_of", label: "รู้ก็ได้" },
+      { value: "no", label: "ไม่รู้ๆๆๆๆ" },
     ],
     startPart: (n) => `เริ่มส่วนที่ ${n} 🚀`,
   },
@@ -227,7 +227,7 @@ const th: Strings = {
     finish: "เสร็จแล้ว ✅",
   },
   done: {
-    title: "จบแล้ว ปังมาก! 🙏",
+    title: "จบแล้ว เย้",
     text: "ขอบคุณมาก คุณทำเสร็จหมดแล้ว ถ้ามีคนดูแลการทดสอบอยู่ด้วย บอกเขาได้เลยว่าเสร็จแล้ว ถ้าไม่มี ปิดหน้านี้ได้เลย",
   },
   filters: {
@@ -239,7 +239,7 @@ const th: Strings = {
   },
   randomizer: {
     intro: "บอกมาว่าอยากกินอะไร เดี๋ยวเลือกให้ หรือให้ลูกเต๋าตัดสินก็ได้ ไม่กดดัน",
-    surprise: "สุ่มเลย (YOLO)",
+    surprise: "สุ่มเลย",
     orPick: "หรือเลือกเอง",
     findFood: "หาร้านให้หน่อย",
     howAbout: "ร้านนี้เป็นไง? 👀",
