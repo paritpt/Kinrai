@@ -408,6 +408,8 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - English and Thai (2026-12-19): the participant chooses the language on the first screen of the study link. All app text, cuisine labels, menu highlights and review themes are translated; restaurant and area names stay as they are. Recorded values stay in English. Thai is an agent translation the owner reviews. Owner page has an EN | TH demo switch.
 - Made-up restaurants stay in the test as they are (2026-12-19). Known bias, to note when reading results: about 2 in 3 Randomizer suggestions are made-up, while Discovery's rating sort shows real places first. Made-up ids start with `mock-`, so analysis can tell whether an accepted place was real.
 - Sessions are mostly unmoderated (2026-12-19): participants usually test alone on their own phones. So events must reach the owner without a moderator (step 11 is required), and interview-style questions need another channel (in-app questions or a follow-up chat).
+- Kinrai is a personal, non-commercial project (2026-12-19), so Vercel's free Hobby plan fits its terms ("personal or non-commercial use", Vercel Terms section 4, checked 2026-12-19).
+- Free-plan facts checked 2026-12-19: Supabase free = 2 projects, 500 MB database, unlimited API requests, but the project PAUSES after 1 week of inactivity and has no automatic backups (wake it before each test day; export events after testing). Vercel Hobby = 1M function invocations and 100 GB transfer per month.
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
 - Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). No rating filter: Discovery filters are cuisine and budget only, the same choices as the Randomizer.
 
@@ -416,7 +418,7 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - Owner's framing (2026-12-18): A tests whether a randomizer fixes "I don't know what to eat". B tests whether one place to compare options replaces the ritual of checking and comparing Google Maps reviews.
 
 **Unknown or undecided**
-- Which backend service will hold test events (Supabase is the current candidate) and its current free-tier limits, such as pausing after inactivity.
+- Whether the owner approves building step 11 (plan presented 2026-12-19).
 - What data-protection requirements apply to collecting participant event data, and what participants must be told about it.
 - Whether the supplied ratings, review counts, and hours are current.
 - Google's terms and costs for storing Places data.
