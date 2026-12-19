@@ -94,7 +94,7 @@ To give every cuisine 6 options, the owner approved 40 made-up restaurants with 
 - They live only in `src/data/mock-restaurants.json`, never in `restaurants.json`. The 20 real restaurants stay untouched.
 - Each has `"isMock": true` and area `"Mountain of Madness"` (a made-up area). Real restaurants never use that area. The data module enforces both rules.
 - No "Made up" label is shown in the UI (owner decision 2026-12-18): the area "Mountain of Madness" already signals they aren't real places.
-- Open question before user testing: whether participants see them, and whether the funny names would bias choices.
+- Decided 2026-12-19: participants see them; the imbalance is kept and noted as a known bias (see the decision log).
 
 #### Menu highlights and review themes (owner decision 2026-12-18)
 - Stored in `src/data/restaurant-details.json`, keyed by restaurant id, separate from the supplied data. Fields: `source`, `menuHighlights`, `goodThemes`, `watchOuts`, `sources`.
@@ -406,6 +406,8 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 - No area choice in either experience for the prototype (2026-12-18). The test task tells participants they can get to any of the areas, so location does not decide the outcome.
 - Budget matching (2026-12-18), same rule in both experiences: a budget choice "Up to ฿X" matches a restaurant when the cheapest end of its range (`budgetMin`) is ฿X or less. Budget choices: Up to ฿200 / ฿400 / ฿600 / ฿1,000 / Any.
 - English and Thai (2026-12-19): the participant chooses the language on the first screen of the study link. All app text, cuisine labels, menu highlights and review themes are translated; restaurant and area names stay as they are. Recorded values stay in English. Thai is an agent translation the owner reviews. Owner page has an EN | TH demo switch.
+- Made-up restaurants stay in the test as they are (2026-12-19). Known bias, to note when reading results: about 2 in 3 Randomizer suggestions are made-up, while Discovery's rating sort shows real places first. Made-up ids start with `mock-`, so analysis can tell whether an accepted place was real.
+- Sessions are mostly unmoderated (2026-12-19): participants usually test alone on their own phones. So events must reach the owner without a moderator (step 11 is required), and interview-style questions need another channel (in-app questions or a follow-up chat).
 - Randomizer choices are cuisine (or any) and budget only. Rating is shown on the result, not chosen (2026-12-18).
 - Discovery results are sorted by highest rating first, ties broken by more reviews, labelled "sorted by rating" (2026-12-18). Search covers name, cuisine and area (no dish data exists). No rating filter: Discovery filters are cuisine and budget only, the same choices as the Randomizer.
 
@@ -416,7 +418,6 @@ Do not turn a proposal into a confirmed decision just because it appears in an i
 **Unknown or undecided**
 - Which backend service will hold test events (Supabase is the current candidate) and its current free-tier limits, such as pausing after inactivity.
 - What data-protection requirements apply to collecting participant event data, and what participants must be told about it.
-- Whether sessions are moderated in person, moderated remotely, or unmoderated. Screen wording must work for either until decided.
 - Whether the supplied ratings, review counts, and hours are current.
 - Google's terms and costs for storing Places data.
 
@@ -446,7 +447,7 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 9. ✅ Event tracking review: all events checked in both languages; owner Download JSON / Clear on `/`.
 
 **Next**
-10. Owner tries it on their own phone, then one practice participant; fix what's confusing.
+10. ✅ Owner tested it themselves and with one tester (2026-12-19).
 
 **Before real testing (each needs explicit owner approval at that time)**
 11. Remote event store (Section 8). Choose the service first (Supabase is the candidate).
@@ -458,10 +459,9 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 15. Review behaviour and interviews with the owner; decide what Kinrai becomes next.
 
 **Open decisions to settle before step 13**
-- Made-up restaurants vs. real ones: the Randomizer picks at random (about 2 in 3 suggestions are made-up), while Discovery's rating sort puts real restaurants at the top. This imbalance could bias the A-vs-B comparison. Decide whether participants see made-up restaurants.
-- Whether the moderator sits with participants (affects screen wording).
 - What participants must be told about data (welcome screen text is a placeholder).
 - Which service stores events (step 11).
+- How to ask the after-test questions when nobody is there: short in-app questions at the end, a follow-up chat, or both.
 
 The product owner uses Claude Code and may also use other agents (such as Codex). `CLAUDE.md` imports this file, so every agent starts from the same shared context. Keep project context here, not in agent-specific files.
 
