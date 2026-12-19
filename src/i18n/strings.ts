@@ -38,7 +38,7 @@ const en = {
   },
   experienceNames: { randomizer: "Randomizer", discovery: "Discovery" } as Record<Experience, string>,
   task: {
-    text: "It's lunchtime and you still haven't decided where to eat (classic). Find a place you'd actually go to today. Every area shown is fair game, getting there is not a problem.",
+    text: "You're hungry and still haven't decided where to eat (life, huh). Find a place you'd actually go to right now. Every place shown is fair game, getting there is not a problem.",
     ariaLabel: "Your task",
     giveUp: "Nothing works for me, I give up 🏳️",
   },

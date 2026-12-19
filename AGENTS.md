@@ -269,7 +269,7 @@ Initial qualitative test concept:
 - Participants use their own phones (confirmed). The prototype must therefore be reachable by a link and work in typical phone browsers. Whether sessions are in person or remote/unmoderated is not yet decided.
 - Each session needs a participant ID and an experience order (A→B or B→A). Confirmed: the moderator sets both through a link such as `/study?p=P03&order=AB` (`p` is P01–P99; `order` is AB or BA).
 - Recruit people who regularly decide where to eat or order meals and sometimes have difficulty choosing.
-- Task (confirmed 2026-12-18, same for both experiences): "It's lunchtime and you haven't decided where to eat. Find a place you'd actually go to today. You can get to any of the areas shown." No fixed budget, so participants use their own real budget. Text lives in `src/i18n/strings.ts` (English and Thai).
+- Task (confirmed 2026-12-18, same for both experiences): "You're hungry and still haven't decided where to eat (life, huh). Find a place you'd actually go to right now. Every place shown is fair game, getting there is not a problem." (any time of day, matching the Thai; changed from "It's lunchtime…" 2026-12-19) No fixed budget, so participants use their own real budget. Text lives in `src/i18n/strings.ts` (English and Thai).
 - Before each part, participants answer "Right now, do you already know what you feel like eating?" (Yes / Kind of / No idea), so results can be read by situation (undecided vs. already knows) without changing the task.
 - Counterbalance the order: approximately half use A then B, and half B then A.
 - Ask about the participant's last real meal decision, what they did first, what sources they used, what made the decision difficult, and what criteria mattered.
