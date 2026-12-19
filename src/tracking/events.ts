@@ -1,33 +1,21 @@
 // The ONE function every screen uses to record what happens: track(name, payload).
-// For now events are kept on the phone (localStorage) and printed to the
-// browser console. Later, when the remote event store is approved, only this
-// file changes so events are also sent to the server.
+//
+// Every event is saved on the phone first (localStorage), so nothing is lost
+// on a weak connection and the owner page can still download it as JSON.
+// Events from a TEST (a participant link) also go into an "outbox" that is
+// sent to the server (/api/events -> Supabase). Anything that fails to send
+// stays in the outbox and is retried: after the next tap, when the page is
+// opened again, and when the participant leaves the page.
+// Owner demo clicks (no active test) are never sent.
 
 import { readStudySession } from "@/features/study/storage";
 import { readLanguageCookie } from "@/i18n/language";
 
-// The allowed event names (AGENTS.md section 8). Using a fixed list means
-// a typo like "sesion_started" is caught before the app runs.
-export type EventName =
-  | "session_started" // a part (experience) started
-  | "preferences_selected" // Randomizer: choices made (or "Surprise me")
-  | "search_submitted" // Discovery: search text, once typing pauses
-  | "filter_applied" // Discovery: a filter chip tapped (payload.action = applied / removed)
-  | "results_viewed" // Discovery: what the list showed once things settled
-  | "restaurant_opened" // a card was tapped and the detail view opened
-  | "suggestion_generated" // Randomizer: a suggestion was shown
-  | "suggestion_rejected" // Randomizer: "Nah, next one" on a suggestion
-  | "shuffle_clicked" // Randomizer: "Nah, next one" tapped
-  | "restaurant_accepted" // "Let's go here" (both experiences)
-  | "session_completed" // a part ended (payload.outcome, durationMs)
-  | "confidence_rated" // 1–5 answer (null = skipped)
-  | "pre_question_answered" // "Do you already know what you feel like eating?"
-  | "no_suitable_option" // participant tapped "Nothing works for me, I give up"
-  | "experience_left" // the page was hidden mid-part (switched app, locked phone, closed tab)
-  | "experience_returned" // the page became visible again after experience_left
-  | "language_selected"; // participant picked English or Thai at the start
+import type { EventName } from "./eventNames";
+export type { EventName };
 
 export type TrackedEvent = {
+  eventId: string; // random id, so a retried send is never saved twice
   name: EventName;
   payload: Record<string, unknown>;
   participantId: string | null; // null when the owner is using the demo view
@@ -38,7 +26,8 @@ export type TrackedEvent = {
   clientTimestamp: string; // when it happened, by the phone's clock (ISO format)
 };
 
-const EVENTS_KEY = "kinrai.events";
+const EVENTS_KEY = "kinrai.events"; // everything recorded on this phone
+const OUTBOX_KEY = "kinrai.outbox"; // test events not yet confirmed by the server
 export const EVENTS_CHANGED_EVENT = "kinrai-events-changed";
 
 export function track(name: EventName, payload: Record<string, unknown> = {}): void {
@@ -47,6 +36,7 @@ export function track(name: EventName, payload: Record<string, unknown> = {}): v
   const session = readStudySession();
   const inTest = session && !session.finished;
   const event: TrackedEvent = {
+    eventId: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10),
     name,
     payload,
     participantId: session?.participantId ?? null,
@@ -68,8 +58,88 @@ export function track(name: EventName, payload: Record<string, unknown> = {}): v
     window.localStorage.setItem(EVENTS_KEY, JSON.stringify(saved));
     window.dispatchEvent(new Event(EVENTS_CHANGED_EVENT));
   } catch {
-    // Nothing else to do for now; the remote store will add a fallback later.
+    // Storage blocked: the event can still be sent below.
   }
+
+  // Test events also go to the server.
+  if (inTest) {
+    addToOutbox(event);
+    // If the page is being hidden (switching app, locking the phone), send
+    // right away: timers may not run again. Otherwise wait a moment so
+    // several taps go in one send.
+    if (document.visibilityState === "hidden") flushOutbox();
+    else scheduleFlush();
+  }
+}
+
+// ---------- Sending to the server ----------
+
+function readOutbox(): TrackedEvent[] {
+  try {
+    return JSON.parse(window.localStorage.getItem(OUTBOX_KEY) || "[]") as TrackedEvent[];
+  } catch {
+    return [];
+  }
+}
+
+function writeOutbox(events: TrackedEvent[]): void {
+  try {
+    window.localStorage.setItem(OUTBOX_KEY, JSON.stringify(events));
+  } catch {
+    // Storage blocked: nothing more we can do.
+  }
+}
+
+function addToOutbox(event: TrackedEvent): void {
+  writeOutbox([...readOutbox(), event]);
+}
+
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+function scheduleFlush(): void {
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = setTimeout(flushOutbox, 1000);
+}
+
+let sending = false;
+
+// Send up to 50 waiting events. On success they leave the outbox; on any
+// failure they stay for the next try. Safe to call often.
+export async function flushOutbox(): Promise<void> {
+  if (typeof window === "undefined" || sending) return;
+  const batch = readOutbox().slice(0, 50);
+  if (batch.length === 0) return;
+  sending = true;
+  try {
+    const res = await fetch("/api/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ events: batch }),
+      keepalive: true, // lets the send finish even if the page is closing
+    });
+    if (res.ok) {
+      const sentIds = new Set(batch.map((e) => e.eventId));
+      writeOutbox(readOutbox().filter((e) => !sentIds.has(e.eventId)));
+      window.dispatchEvent(new Event(EVENTS_CHANGED_EVENT));
+      if (readOutbox().length > 0) scheduleFlush(); // more waiting: send the next 50
+    } else if (res.status === 400) {
+      // The server rejected these as invalid. Retrying won't help, and they
+      // would block everything behind them, so drop them from the outbox.
+      // (They are still in the phone's full list for Download JSON.)
+      console.warn("[track] server rejected events", await res.text());
+      const badIds = new Set(batch.map((e) => e.eventId));
+      writeOutbox(readOutbox().filter((e) => !badIds.has(e.eventId)));
+    }
+    // Other errors (offline, server down): keep them and try again later.
+  } catch {
+    // No connection: keep them and try again later.
+  } finally {
+    sending = false;
+  }
+}
+
+// How many test events are still waiting to be sent (for the owner page).
+export function countUnsentEvents(): number {
+  return typeof window === "undefined" ? 0 : readOutbox().length;
 }
 
 // Everything recorded on this phone so far.

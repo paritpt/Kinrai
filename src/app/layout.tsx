@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
 import { cookies } from "next/headers";
 import BrandHeader from "@/components/BrandHeader";
+import EventSender from "@/components/EventSender";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { LANG_COOKIE, parseLanguage } from "@/i18n/language";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <LanguageProvider initial={lang}>
+          <EventSender />
           <BrandHeader />
           {children}
         </LanguageProvider>

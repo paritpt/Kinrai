@@ -6,6 +6,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import {
   clearTrackedEvents,
+  countUnsentEvents,
   EVENTS_CHANGED_EVENT,
   getTrackedEvents,
   getTrackedEventsRaw,
@@ -23,6 +24,8 @@ function subscribe(onChange: () => void) {
 export default function EventsExport() {
   // Read the saved events text; on the server there is nothing to read.
   const raw = useSyncExternalStore(subscribe, getTrackedEventsRaw, () => null);
+  // Test events not yet confirmed by the server (normally 0).
+  const unsent = useSyncExternalStore(subscribe, countUnsentEvents, () => 0);
   const count = useMemo(() => {
     try {
       return raw ? (JSON.parse(raw) as unknown[]).length : 0;
@@ -51,8 +54,11 @@ export default function EventsExport() {
     <section className="rounded-2xl bg-white p-4 text-sm">
       <h2 className="font-semibold">Recorded events (this device)</h2>
       <p className="mt-1 text-stone-600">
-        {count} {count === 1 ? "event" : "events"} saved in this browser. Events stay on the
-        device they happened on.
+        {count} {count === 1 ? "event" : "events"} saved in this browser. Test events (from
+        a participant link) are also sent to the online event store; demo clicks are not.
+      </p>
+      <p className="mt-1 text-stone-600">
+        Waiting to send: <span className="font-semibold">{unsent}</span>
       </p>
       <div className="mt-3 flex gap-2">
         <button
