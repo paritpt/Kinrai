@@ -452,7 +452,8 @@ Progress plan (last updated 2026-12-18). Keep this list current after each step,
 
 **Before real testing (each needs explicit owner approval at that time)**
 11. ✅ Remote event store (2026-12-19): Supabase (Singapore, free plan). Table from `supabase/events.sql` (RLS on, server-only inserts). `/api/events` validates and saves; `track()` keeps an outbox and retries; owner demo clicks are not sent. Keys `SUPABASE_URL` / `SUPABASE_SECRET_KEY` in `.env.local` (never committed). Verified with a real P99 run: 27/27 events saved.
-12. Deploy to Vercel so participants can open the link.
+12. ✅ Deployed on Vercel (Hobby), live at https://kinrai-flame.vercel.app, auto-deploys from GitHub `paritpt/Kinrai` (private) on every push to `main`. Supabase keys set in Vercel. Participant links: `https://kinrai-flame.vercel.app/study?p=P01&order=AB` (alternate AB/BA). Analysis queries in `supabase/analysis.sql`.
+    - While participants are testing (from 2026-12-22): do NOT push app changes, since every push updates the live site and would change conditions mid-study. Only docs/analysis changes.
 13. Test prep: participant data notice, interview guide, link list (P01 AB, P02 BA, …), full test on a real phone on mobile data.
 
 **Testing and learning**
